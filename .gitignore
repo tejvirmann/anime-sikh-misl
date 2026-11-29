@@ -1,0 +1,4 @@
+# Track only README.md and this file
+*
+!.gitignore
+!README.md

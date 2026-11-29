@@ -30,10 +30,11 @@ A character-driven anime in the spirit of *Avatar: The Last Airbender* and *King
 
 ## 📂 Directions
 
-| | Folder | What's inside |
+| | Doc | What's inside |
 |---|---|---|
+| 🧭 **Plan** | [PLAN.md](PLAN.md) | Phases, data structure (TOC hierarchy), MCP roadmap |
 | 📜 **History** | [history/history.md](history/history.md) | Sources, triage pipeline, transcripts, timeline ledger, search design |
 | 🎨 **Art** | [art/art.md](art/art.md) | Reference sources, image store, metadata, style notes |
 
 ## 🔒 Repo
-Private. Only this README and the two direction files are tracked. Everything else is git-ignored.
+Private. Only this README, the plan and the two direction files are tracked. Everything else is git-ignored.

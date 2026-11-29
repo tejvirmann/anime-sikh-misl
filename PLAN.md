@@ -53,8 +53,10 @@ A 1-page probe decides the method for each book before anything is bulk-processe
 ### Phase 2.1 — OCR and Punjabi books (added by owner)
 Brings the 7 books Phase 3 could not read into the same page-level format.
 - [x] English scans via macOS Vision OCR: Narang *History of Punjab*, Sandhu *Hari Singh Nalwa*, Heath *Sikh Army* (624 pp, ~23 min, no overheating). Printed page numbers not detected for these, cite PDF page
-- [ ] Punjabi books: *Anglo-Sikh Wars*, *Sham Singh Attariwala*, Gian Singh *Raj Khalsa*, *Shamsher Khalsa* (554 pp). Identify each book's problem (legacy font vs broken text layer), recover Unicode Gurmukhi
-- [ ] English working translation of the Punjabi books, page by page, original Punjabi kept as the source of truth
+- [~] Punjabi books: *Anglo-Sikh Wars*, *Sham Singh Attariwala*, Gian Singh *Raj Khalsa*, *Shamsher Khalsa* (554 pp). Identify each book's problem (legacy font vs broken text layer), recover Unicode Gurmukhi
+- [x] English translation of all 406 section titles of *Raj Khalsa* and *Shamsher Khalsa* → English TOCs in `data/index/books/`
+- [ ] Full English translation: *Shamsher Khalsa*, *Raj Khalsa*, *Sham Singh Attariwala* (owner-approved). Blocked on better OCR: a pilot showed the first OCR dropped about a quarter of a page; re-running with a line-by-line fill method (~70 min)
+- [ ] *Anglo-Sikh Wars* translation: lowest priority, English coverage exists elsewhere
 - [ ] Quality check on a sample of every book; results shown to owner
 
 **Exit:** 27 of 28 keep-books exist as page-level text (the 28th, the 14-page Banda excerpt, needs its full text found).

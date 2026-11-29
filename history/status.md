@@ -71,3 +71,10 @@ Also pending: English translation of the 4 Punjabi books (cost to be agreed), an
 - *Shamsher Khalsa* (Gian Singh, part 2), 97 pp, 148 numbered sections: persecution after Banda, Bhai Mani Singh's martyrdom, Nadir Shah, Vadda Ghallughara, Abdali's raids.
 - *Sardar Sham Singh Attariwala* (Ganda Singh), 146 pp: biography of the hero of Sobraon (1846).
 - *Anglo-Sikh Wars* (Karnail Singh), 68 pp: Punjabi account of the wars; English coverage exists elsewhere.
+
+## 🔁 Punjabi OCR re-run (method fix)
+A pilot translation check against a real page image showed the first Punjabi OCR was dropping up to ~25% of a page (whole lines, even a whole paragraph). Cause: Tesseract returns nothing for a line image with no white margin and discards lines it is unsure of. Fix: whole-page 3-variant union **plus** a line-by-line pass (with a white border) that fills any line the page pass dropped. Re-running all four books (~70 min). Do not translate from the earlier OCR.
+
+## 🌐 Translations (local, `data/translation/`)
+- Section titles: 406 translated (150 *Shamsher Khalsa*, 256 *Raj Khalsa*) with source tags. English TOCs: `data/index/books/<id>/TOC.md`.
+- Full-text translation: not started (waiting on the OCR re-run).

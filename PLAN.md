@@ -66,14 +66,15 @@ Brings the 7 books Phase 3 could not read into the same page-level format.
 - [x] Name-correction pass against the glossary (`data/glossary/names.tsv`); uncertain names flagged `[?]` → `data/video/REVIEW.md` (owner to check)
 - [x] Clean transcripts → `data/video/segments` and 30–60 s `data/video/chunks` with `&t=` links (137 chunks)
 - [~] Quality check: automated word-validity score for every book done; visual page-vs-text check done on 1 page (Gupta v4 p.300). Full 10-page-per-book check still open (owner inspection)
-- [ ] Handle Punjabi/legacy-font books (4) and find the full text of the 14-page Banda book
+- [x] The 14-page Banda excerpt is a chapter of *Sikh History from Persian Sources*, which we already have in full, so it is covered
+- [~] Punjabi books (4): handled in Phase 2.1 (OCR running)
 
 **Exit:** all keep sources exist as searchable page files.
 
 ### Phase 4 — Structure: TOCs and indexes
-- [ ] Build each source's `TOC.md` (PDF outline or contents page; LLM only to write summaries and tag entities)
-- [ ] Build the **entity list** with spelling variants (Ahluwalia/Ahluvalia, Sukerchakia/Sukarchakia, Bhangu/Bhangoo...)
-- [ ] Generate `MASTER-INDEX.md` (by source, by era/event, by entity)
+- [x] (pilot, 23 books) Build each source's `TOC.md` (PDF outline or contents page; LLM only to write summaries and tag entities)
+- [x] Build the **entity list** with spelling variants: 92 entities in `data/glossary/entities.tsv`
+- [x] Generate `MASTER-INDEX.md` (by source, by era, by entity) → `data/index/`
 - [ ] Local keyword scoring to rank Misl-relevant pages (no LLM)
 
 **Exit:** a question can be answered by walking L0 → L1 → L2 in this chat.

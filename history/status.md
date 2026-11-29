@@ -1,0 +1,64 @@
+# 📦 Content status: what we have and what we are waiting on
+
+_Updated by hand at each phase. Local data lives in `data/` (git-ignored); this file is the record._
+
+## ✅ Ready: page-level text (Phase 3 output)
+
+23 books, 6,924 pages. Folder: `data/text/<id>/pNNNN.md`.
+
+| Book id | Pages | How extracted |
+|---|---:|---|
+| a-history-of-the-sikhs-volume-1-1469-1839-khushwant-singh | 448 | text layer |
+| a-history-of-the-sikhs-volume-2-1839-2004-khushwant-singh | 558 | text layer |
+| a-short-history-of-the-sikhs-volume-one-1469-1765-teja-singh-ganda-singh | 209 | text layer |
+| brief-history-of-the-sikh-misls-sikh-missionary-college-regd-ludhiana | 28 | text layer |
+| cunninghams-history-of-the-sikhs-joseph-davey-cunningham | 458 | text layer |
+| general-hari-singh-nalwa-autar-singh-sandhu | 155 | OCR |
+| history-of-punjab-1500-1858-kirpal-singh-narang | 418 | OCR |
+| history-of-the-sikhs-evolution-of-sikh-confederacies-1707-69-volume-2-hari-ram-g | 394 | text layer |
+| history-of-the-sikhs-sikh-domination-of-the-mughal-empire-1764-1803-volume-3-har | 423 | text layer |
+| history-of-the-sikhs-the-sikh-commonwealth-or-rise-and-fall-of-sikh-misls-volume | 580 | text layer |
+| history-of-the-sikhs-the-sikh-lion-of-lahore-maharaja-ranjit-singh-1799-1839-vol | 635 | text layer |
+| life-and-accomplishments-of-sardar-hari-singh-nalwa-marshal-of-the-khalsa-gurbac | 87 | text layer |
+| life-of-banda-singh-bahadur-based-on-comptempory-and-original-records-ganda-sing | 191 | text layer |
+| origin-of-the-sikh-power-in-the-punjab-and-political-life-of-muha-raja-runjeet-s | 262 | Archive OCR text |
+| sardar-jassa-singh-ahluwalia-ganda-singh | 247 | text layer |
+| sikh-history-from-persian-sources-jagtar-singh-grewal-irfan-habib | 238 | text layer |
+| sri-gur-panth-prakash-volume-2-history-of-the-khalsa-panth-rattan-singh-bhangoo- | 840 | text layer |
+| the-khalsa-generals-gurbaksh-singh | 88 | text layer |
+| the-sikh-army-1799-1849-ian-heath | 51 | OCR |
+| the-sikh-empire-and-maharaja-ranjeet-singh-sohan-singh-seetal | 172 | Archive OCR text |
+| the-sikh-martyrs-shaheeds-part-i-upto-1762-sawan-singh | 95 | text layer |
+| the-sikh-martyrs-shaheeds-part-ii-1763-1947-sawan-singh | 60 | text layer |
+| the-sikhs-of-the-punjab-jagtar-singh-grewal | 287 | text layer |
+
+## ✅ Ready: videos (Madaan Maps)
+
+4 videos, ~75 min, transcribed locally with Whisper medium.en. 137 timestamped chunks in `data/video/chunks/`. Names corrected with `data/glossary/names.tsv`; 16 uncertain spots listed in `data/video/REVIEW.md` (owner review pending).
+
+## ✅ Downloaded, not yet converted
+
+missionsikhism.org: the Misl-period index plus 8 event pages, raw HTML in `data/web/missionsikhism/` (to convert to text in Phase 3).
+
+## ⏳ Waiting on
+
+| Book id | Status |
+|---|---|
+| anglo-sikh-wars-karnail-singh | Punjabi: OCR running (union method), then English translation |
+| banda-bahadurs-rebellion-1710-16-sikh-history-from-persian-sources-muhammad-hadi | only a 14-page excerpt; need full text |
+| raj-khalsa-rise-of-the-sikh-missals-and-the-sikh-raj-by-maharaja-ranjit-singh-gi | Punjabi: OCR running (union method), then English translation |
+| sardar-sham-singh-attariwala-ganda-singh | Punjabi: OCR running (union method), then English translation |
+| shamsher-khalsa-oppression-on-sikhs-after-baba-banda-singh-bahadur-giani-gian-si | Punjabi: OCR running (union method), then English translation |
+
+Also pending: English translation of the 4 Punjabi books (cost to be agreed), and the 14-page Banda book.
+
+## ➖ Not started on purpose
+
+- 40 "maybe" books (Phase 7), extra research sources (Phase 7), art images (Phase 8).
+
+
+## 🗂️ Phase 4 outputs (local, `data/index/`)
+- `MASTER-INDEX.md`: sources, by-era, by-entity tables.
+- `books/<id>/TOC.md` for 23 books; `videos/<video>/TOC.md` for 4 videos.
+- Chapter TOCs: Gupta Vol. 4 **verified** against its printed Contents page (23 of 23 chapters, with summaries). 11 books auto-detected, not yet verified. 4 books flagged UNRELIABLE (Hari Singh Nalwa by Nayyar, Prinsep, Jassa Singh Ahluwalia, Seetal). 7 books have no chapter headings detected and need a manual TOC from their Contents page (Khushwant Vol. 2, Teja Singh & Ganda Singh, Misls brief history, Persian Sources, Bhangu, Heath, the two Martyrs books).
+- Known weakness: some source text has its own OCR noise (e.g. "couutry"), so exact-word search can miss; the entity patterns tolerate common variants.

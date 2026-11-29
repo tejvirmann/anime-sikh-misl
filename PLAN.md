@@ -2,7 +2,7 @@
 
 Goal: turn scattered links into a **citable, fast-to-query knowledge base** (first used by Claude in this repo, later an MCP for the Sikh community), then use it to write and design the anime.
 
-**Status:** Phase 0 and Phase 1 done. **Nothing is downloaded or built yet. Phases 2+ start only when the owner says go.**
+**Status:** Phases 0–2 done (YouTube captions pending). Phase 3+ start only when the owner says go.
 
 ## Core design: navigate, don't just retrieve
 ```
@@ -40,13 +40,13 @@ A 1-page probe decides the method for each book before anything is bulk-processe
 
 **Exit:** the owner approves the keep list and any additions.
 
-### Phase 2 — Download & probe (needs owner OK)
-- [ ] Check site `robots.txt` / terms
-- [ ] Download the **keep** books one at a time (~300–600 MB) into `data/raw/`
-- [ ] 1-page probe each: text layer? scan? Gurmukhi font problem? → `triage.csv`
-- [ ] Fetch the 8 missionsikhism.org event pages
-- [ ] Pull captions for the 4 Madaan Maps videos
-- [ ] Try Internet Archive copies where the PDF is a scan
+### Phase 2 — Download & probe ✅ (captions pending)
+- [x] Check site `robots.txt` / terms (both allow crawling)
+- [x] Download the **keep** books one at a time into `data/raw/` (28 books, 452 MB)
+- [x] Probe each: text layer? scan? Gurmukhi font problem? → `data/triage/triage.csv`
+- [x] Fetch the 8 missionsikhism.org event pages (+ index) → `data/web/missionsikhism/`
+- [ ] Pull captions for the 4 Madaan Maps videos (**blocked: YouTube HTTP 429**, retry later)
+- [x] Try Internet Archive copies where the PDF is a scan (found Prinsep, Heath, Seetal; none for Narang, Sandhu)
 
 **Exit:** every keep source has a known format and extraction method.
 

@@ -93,3 +93,42 @@ Triage of the 361 PDFs on the [Sikh Missionary Society library](https://www.sikh
 ## 🗑️ Dropped
 
 288 titles (Gurbani, Guru biographies, language, 1984, theology, etc.) are in the local CSV with bucket `drop`. Re-screen only if the story needs them.
+
+## 🔎 Phase 2 probe results (Nov 2026)
+
+All 28 "keep" books downloaded (452 MB, local only). Each was probed to decide how to extract text.
+
+| Book | Pages | Format | Extraction method |
+|---|---:|---|---|
+| a-history-of-the-sikhs-volume-1-1469-1839-khushwant-singh | 448 | text-layer-ok | pdftotext |
+| a-history-of-the-sikhs-volume-2-1839-2004-khushwant-singh | 558 | text-layer-ok | pdftotext |
+| a-short-history-of-the-sikhs-volume-one-1469-1765-teja-singh-ganda-singh | 209 | text-layer-ok | pdftotext |
+| anglo-sikh-wars-karnail-singh | 68 | punjabi-legacy-font | Punjabi in old font: needs Unicode conversion or OCR |
+| banda-bahadurs-rebellion-1710-16-sikh-history-from-persian-sources-muhammad | 14 | scan-14pp | Only 14 pages: likely an excerpt, find full text |
+| brief-history-of-the-sikh-misls-sikh-missionary-college-regd-ludhiana | 28 | text-layer-ok | pdftotext |
+| cunninghams-history-of-the-sikhs-joseph-davey-cunningham | 458 | text-layer-ok | pdftotext |
+| general-hari-singh-nalwa-autar-singh-sandhu | 155 | scan | Needs OCR (no archive copy found) |
+| history-of-punjab-1500-1858-kirpal-singh-narang | 418 | scan | Needs OCR (no archive copy found) |
+| history-of-the-sikhs-evolution-of-sikh-confederacies-1707-69-volume-2-hari- | 394 | text-layer-ok | pdftotext (verified page 60 reads clean) |
+| history-of-the-sikhs-sikh-domination-of-the-mughal-empire-1764-1803-volume- | 423 | text-layer-ok | pdftotext |
+| history-of-the-sikhs-the-sikh-commonwealth-or-rise-and-fall-of-sikh-misls-v | 580 | text-layer-ok | pdftotext |
+| history-of-the-sikhs-the-sikh-lion-of-lahore-maharaja-ranjit-singh-1799-183 | 635 | text-layer-ok | pdftotext |
+| life-and-accomplishments-of-sardar-hari-singh-nalwa-marshal-of-the-khalsa-g | 87 | text-layer-ok | pdftotext |
+| life-of-banda-singh-bahadur-based-on-comptempory-and-original-records-ganda | 191 | text-layer-ok | pdftotext |
+| origin-of-the-sikh-power-in-the-punjab-and-political-life-of-muha-raja-runj | 264 | scan | Use Internet Archive text (downloaded, noisy OCR) |
+| raj-khalsa-rise-of-the-sikh-missals-and-the-sikh-raj-by-maharaja-ranjit-sin | 243 | punjabi-gibberish | Gurmukhi, broken extraction: needs OCR |
+| sardar-jassa-singh-ahluwalia-ganda-singh | 247 | text-layer-ok | pdftotext |
+| sardar-sham-singh-attariwala-ganda-singh | 146 | punjabi-legacy-font | Punjabi in old font: needs Unicode conversion or OCR |
+| shamsher-khalsa-oppression-on-sikhs-after-baba-banda-singh-bahadur-giani-gi | 97 | punjabi-gibberish | Gurmukhi, broken extraction: needs OCR |
+| sikh-history-from-persian-sources-jagtar-singh-grewal-irfan-habib | 238 | text-layer-ok | pdftotext |
+| sri-gur-panth-prakash-volume-2-history-of-the-khalsa-panth-rattan-singh-bha | 840 | text-layer-ok | pdftotext |
+| the-khalsa-generals-gurbaksh-singh | 88 | text-layer-ok | pdftotext |
+| the-sikh-army-1799-1849-ian-heath | 51 | scan | Use Internet Archive text (downloaded) |
+| the-sikh-empire-and-maharaja-ranjeet-singh-sohan-singh-seetal | 173 | scan | Use Internet Archive text (downloaded) |
+| the-sikh-martyrs-shaheeds-part-i-upto-1762-sawan-singh | 95 | text-layer-ok | pdftotext |
+| the-sikh-martyrs-shaheeds-part-ii-1763-1947-sawan-singh | 60 | text-layer-ok | pdftotext |
+| the-sikhs-of-the-punjab-jagtar-singh-grewal | 287 | text-layer-ok | pdftotext |
+
+**Summary:** 2 × punjabi-gibberish, 2 × punjabi-legacy-font, 5 × scan, 1 × scan-14pp, 18 × text-layer-ok
+
+**Missing:** the Seetal book had no usable PDF text (scan), Internet Archive text used instead. Full OCR needs `tesseract`/`ocrmypdf`, which are not installed yet.

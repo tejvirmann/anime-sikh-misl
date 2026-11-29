@@ -62,3 +62,12 @@ Also pending: English translation of the 4 Punjabi books (cost to be agreed), an
 - `books/<id>/TOC.md` for 23 books; `videos/<video>/TOC.md` for 4 videos.
 - Chapter TOCs: Gupta Vol. 4 **verified** against its printed Contents page (23 of 23 chapters, with summaries). 11 books auto-detected, not yet verified. 4 books flagged UNRELIABLE (Hari Singh Nalwa by Nayyar, Prinsep, Jassa Singh Ahluwalia, Seetal). 7 books have no chapter headings detected and need a manual TOC from their Contents page (Khushwant Vol. 2, Teja Singh & Ganda Singh, Misls brief history, Persian Sources, Bhangu, Heath, the two Martyrs books).
 - Known weakness: some source text has its own OCR noise (e.g. "couutry"), so exact-word search can miss; the entity patterns tolerate common variants.
+
+## 🧹 Text cleaning (search layer only)
+`data/text-clean/` is a shadow copy of the 23 books with obvious OCR slips fixed (e.g. "couutry" to "country") and hyphenated line breaks rejoined: 1,517 word fixes across 6,924 pages. Rules: only rare, non-dictionary, lowercase words with a single near-match very common word; names are never touched. In a 40-word sample about 36 were right, so **originals stay the source of truth and citations always point to `data/text/`**.
+
+## 🇮🇳 Punjabi books (what they are)
+- *Raj Khalsa* (Gian Singh, part 1), 243 pp, 254 numbered sections: the misls (Bhangi first) through Ranjit Singh's conquests, Sada Kaur, the Maharaja's court.
+- *Shamsher Khalsa* (Gian Singh, part 2), 97 pp, 148 numbered sections: persecution after Banda, Bhai Mani Singh's martyrdom, Nadir Shah, Vadda Ghallughara, Abdali's raids.
+- *Sardar Sham Singh Attariwala* (Ganda Singh), 146 pp: biography of the hero of Sobraon (1846).
+- *Anglo-Sikh Wars* (Karnail Singh), 68 pp: Punjabi account of the wars; English coverage exists elsewhere.

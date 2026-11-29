@@ -51,12 +51,12 @@ A 1-page probe decides the method for each book before anything is bulk-processe
 **Exit:** every keep source has a known format and extraction method.
 
 ### Phase 3 — Extract to page-level text
-- [ ] Extract per method above → `data/text/<source>/pNNNN.md`, original page numbers kept
-- [ ] OCR scans in the background
+- [x] Extract per method above → `data/text/<source>/pNNNN.md` (20 books, 6,300 pages). PDF page always kept; printed page number recorded only where detection was reliable (11 of 20 books)
+- [ ] OCR scans in the background (needs `tesseract`: Heath's Archive PDF has no text layer, Narang, Sandhu)
 - [x] Transcribe the 4 video audio files with Whisper medium.en (timestamps kept), ~75 min of audio, ~13 min compute, no overheating
 - [x] Name-correction pass against the glossary (`data/glossary/names.tsv`); uncertain names flagged `[?]` → `data/video/REVIEW.md` (owner to check)
 - [x] Clean transcripts → `data/video/segments` and 30–60 s `data/video/chunks` with `&t=` links (137 chunks)
-- [ ] Quality check: sample 10 pages per book, compare to the PDF; log errors (the Phase 2 probe sampled only ~6 pages)
+- [~] Quality check: automated word-validity score for every book done; visual page-vs-text check done on 1 page (Gupta v4 p.300). Full 10-page-per-book check still open (owner inspection)
 - [ ] Handle Punjabi/legacy-font books (4) and find the full text of the 14-page Banda book
 
 **Exit:** all keep sources exist as searchable page files.

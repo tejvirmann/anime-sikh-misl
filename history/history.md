@@ -24,6 +24,22 @@ How we collect, store and query Sikh Misl-period history. Everything here serves
 | Hari Ram Gupta, *History of the Sikhs Vol. 4* ([PDF](https://library.gurmat.info/download/history-of-the-sikhs-the-sikh-commonwealth-or-rise-and-fall-of-sikh-misls-volume-4-hari-ram-gupta.pdf)) | Full-text deep read, ingest completely |
 | [Sikh Missionary Society publications](https://www.sikhmissionarysociety.org/sms/smspublications/) | Catalogue, **triage first**, ingest only what's relevant |
 
+> **Decision (Nov 2026):** the SMS catalogue (361 PDFs) was screened by title. **28 books are "keep"** and are the focus for now; 40 are "maybe" (TOC check later); 288 dropped. See [sources.md](sources.md). The Hari Ram Gupta Vol. 4 PDF you linked is in the SMS catalogue as well, so it is one source, not two. All 5 Gupta volumes are in the catalogue.
+
+### B2. Additional sources found by research (not yet triaged)
+| Source | Why it matters |
+|---|---|
+| [Rattan Singh Bhangu, *Sri Gur Panth Prakash*](https://www.sikhiwiki.org/index.php/Prachin_Panth_Prakash) (Kulwant Singh English translation, Vol 2 = episodes 82–169) | Written by a grandson of Misl chiefs (Bhangi and Karorsinghia families). Primary-ish, storyteller's voice. Date and editing are debated, so label as tradition |
+| [Indu Banga, article in *Journal of Punjab Studies* v20](https://punjab.global.ucsb.edu/sites/default/files/sitefiles/journals/volume20/13-Indu%20Banga%2020.pdf) | Scholarly view of Grewal's historiography, shows how to weigh sources |
+| [*Journal of Punjab Studies* (UC Santa Barbara)](https://punjab.global.ucsb.edu/) | Free peer-reviewed articles, many on 18th-century Punjab |
+| [Grewal & Banga, *History and Ideology: The Khalsa over 300 Years*](https://archive.org/search?query=khalsa+over+300+years) (Tulika) | Essays on the Dal Khalsa and Khalsa ideology |
+| [*Sikhs in the Eighteenth Century* (Internet Archive)](https://archive.org/download/SikhsInTheEighteenthCentury/SikhsInTheEighteenthCentury.pdf) | Focused on the Misl century, check author and quality |
+| [Thesis: *Social and cultural life of the Sikhs in the Punjab during the eighteenth century*](https://www.gurmatveechar.com/books/English_Books/English_Thesis_Papers/Social.and.cultural.life.of.the.Sikhs.in.the.Punjab.during.the.eighteenth.century.(GurmatVeechar.com).pdf) | Daily life, useful for worldbuilding |
+| [Gupta Vol. 4 on Internet Archive](https://archive.org/download/HistoryOfTheSikhsVol.IvTheSikhCommonwealthOrRiseAndFallOfSikh/HistoryOfTheSikhsVol.IvTheSikhCommonwealthOrRiseAndFallOfSikhMisls.pdf) | Backup copy, often has OCR text layer |
+| Grewal & Banga, *Char Bagh-i-Panjab* (Ganesh Das, translated) | Persian-source view of Punjab, not located yet |
+
+Note: Wikipedia ([Misl](https://en.wikipedia.org/wiki/Misl), [Dal Khalsa](https://en.wikipedia.org/wiki/Buddha_Dal)) is only for finding bibliographies, not a source.
+
 ### C. Videos: Madaan Maps ([channel](https://www.youtube.com/@madaanmapstv))
 | # | Title | Period | URL |
 |---|---|---|---|

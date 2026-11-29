@@ -34,6 +34,7 @@ A character-driven anime in the spirit of *Avatar: The Last Airbender* and *King
 |---|---|---|
 | 🧭 **Plan** | [PLAN.md](PLAN.md) | Phases, data structure (TOC hierarchy), MCP roadmap |
 | 📜 **History** | [history/history.md](history/history.md) | Sources, triage pipeline, transcripts, timeline ledger, search design |
+| 📚 **Books** | [history/sources.md](history/sources.md) | The 28 books we're using, plus maybes |
 | 🎨 **Art** | [art/art.md](art/art.md) | Reference sources, image store, metadata, style notes |
 
 ## 🔒 Repo

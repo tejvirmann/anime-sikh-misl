@@ -45,7 +45,7 @@ A 1-page probe decides the method for each book before anything is bulk-processe
 - [x] Download the **keep** books one at a time into `data/raw/` (28 books, 452 MB)
 - [x] Probe each: text layer? scan? Gurmukhi font problem? → `data/triage/triage.csv`
 - [x] Fetch the 8 missionsikhism.org event pages (+ index) → `data/web/missionsikhism/`
-- [ ] Pull captions for the 4 Madaan Maps videos (**blocked: YouTube HTTP 429**, retry later)
+- [x] Download audio of the 4 Madaan Maps videos (captions were blocked by YouTube HTTP 429, so we transcribe the audio instead, see Phase 3)
 - [x] Try Internet Archive copies where the PDF is a scan (found Prinsep, Heath, Seetal; none for Narang, Sandhu)
 
 **Exit:** every keep source has a known format and extraction method.
@@ -53,8 +53,11 @@ A 1-page probe decides the method for each book before anything is bulk-processe
 ### Phase 3 — Extract to page-level text
 - [ ] Extract per method above → `data/text/<source>/pNNNN.md`, original page numbers kept
 - [ ] OCR scans in the background
+- [ ] Transcribe the 4 video audio files with Whisper (timestamps kept), ~75 min of audio
+- [ ] Name-correction pass against the entity glossary; uncertain names flagged `[?]`
 - [ ] Clean transcripts → `segments.jsonl` (30–60 s, timestamps kept)
-- [ ] Quality check: sample 10 pages per book, compare to the PDF; log errors
+- [ ] Quality check: sample 10 pages per book, compare to the PDF; log errors (the Phase 2 probe sampled only ~6 pages)
+- [ ] Handle Punjabi/legacy-font books (4) and find the full text of the 14-page Banda book
 
 **Exit:** all keep sources exist as searchable page files.
 

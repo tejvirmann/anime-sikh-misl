@@ -50,6 +50,15 @@ A 1-page probe decides the method for each book before anything is bulk-processe
 
 **Exit:** every keep source has a known format and extraction method.
 
+### Phase 2.1 — OCR and Punjabi books (added by owner)
+Brings the 7 books Phase 3 could not read into the same page-level format.
+- [x] English scans via macOS Vision OCR: Narang *History of Punjab*, Sandhu *Hari Singh Nalwa*, Heath *Sikh Army* (624 pp, ~23 min, no overheating). Printed page numbers not detected for these, cite PDF page
+- [ ] Punjabi books: *Anglo-Sikh Wars*, *Sham Singh Attariwala*, Gian Singh *Raj Khalsa*, *Shamsher Khalsa* (554 pp). Identify each book's problem (legacy font vs broken text layer), recover Unicode Gurmukhi
+- [ ] English working translation of the Punjabi books, page by page, original Punjabi kept as the source of truth
+- [ ] Quality check on a sample of every book; results shown to owner
+
+**Exit:** 27 of 28 keep-books exist as page-level text (the 28th, the 14-page Banda excerpt, needs its full text found).
+
 ### Phase 3 — Extract to page-level text
 - [x] Extract per method above → `data/text/<source>/pNNNN.md` (20 books, 6,300 pages). PDF page always kept; printed page number recorded only where detection was reliable (11 of 20 books)
 - [ ] OCR scans in the background (needs `tesseract`: Heath's Archive PDF has no text layer, Narang, Sandhu)

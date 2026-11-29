@@ -1,4 +1,8 @@
-# Track only README.md and this file
+# Track only README.md and the two direction docs
 *
 !.gitignore
 !README.md
+!history/
+!history/history.md
+!art/
+!art/art.md

@@ -78,3 +78,9 @@ A pilot translation check against a real page image showed the first Punjabi OCR
 ## 🌐 Translations (local, `data/translation/`)
 - Section titles: 406 translated (150 *Shamsher Khalsa*, 256 *Raj Khalsa*) with source tags. English TOCs: `data/index/books/<id>/TOC.md`.
 - Full-text translation: not started (waiting on the OCR re-run).
+
+## ✍️ Translation progress (story-first)
+Scope chosen by owner: translate only the sections behind the story seeds, not every page.
+- *Shamsher Khalsa* (`data/translation/shamsher-khalsa/seeds.md`): done §19, §22, §23, §32, §36, §40, §113. To do: §47-49 (Taru Singh), §54 (Mehtab Singh), §66, §86, §115-118, §121, §124-125, §146.
+- *Raj Khalsa*: waiting on OCR re-run. Seeds: §3-33, §41-42, §81, §111-112, §148, §151, §205-206, the five battles (pp.176-190), p.224, p.241.
+- *Sham Singh Attariwala*: waiting on OCR re-run. Sobraon chapters first.

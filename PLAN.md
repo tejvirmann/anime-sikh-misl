@@ -53,9 +53,9 @@ A 1-page probe decides the method for each book before anything is bulk-processe
 ### Phase 3 — Extract to page-level text
 - [ ] Extract per method above → `data/text/<source>/pNNNN.md`, original page numbers kept
 - [ ] OCR scans in the background
-- [ ] Transcribe the 4 video audio files with Whisper (timestamps kept), ~75 min of audio
-- [ ] Name-correction pass against the entity glossary; uncertain names flagged `[?]`
-- [ ] Clean transcripts → `segments.jsonl` (30–60 s, timestamps kept)
+- [x] Transcribe the 4 video audio files with Whisper medium.en (timestamps kept), ~75 min of audio, ~13 min compute, no overheating
+- [x] Name-correction pass against the glossary (`data/glossary/names.tsv`); uncertain names flagged `[?]` → `data/video/REVIEW.md` (owner to check)
+- [x] Clean transcripts → `data/video/segments` and 30–60 s `data/video/chunks` with `&t=` links (137 chunks)
 - [ ] Quality check: sample 10 pages per book, compare to the PDF; log errors (the Phase 2 probe sampled only ~6 pages)
 - [ ] Handle Punjabi/legacy-font books (4) and find the full text of the 14-page Banda book
 

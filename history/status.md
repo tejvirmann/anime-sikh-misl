@@ -84,3 +84,7 @@ Scope chosen by owner: translate only the sections behind the story seeds, not e
 - *Shamsher Khalsa* (`data/translation/shamsher-khalsa/seeds.md`): done §19, §22, §23, §32, §36, §40, §113. To do: §47-49 (Taru Singh), §54 (Mehtab Singh), §66, §86, §115-118, §121, §124-125, §146.
 - *Raj Khalsa*: waiting on OCR re-run. Seeds: §3-33, §41-42, §81, §111-112, §148, §151, §205-206, the five battles (pp.176-190), p.224, p.241.
 - *Sham Singh Attariwala*: waiting on OCR re-run. Sobraon chapters first.
+
+## 🗂️ Phase 4 update (29 Nov 2026)
+- Chapter TOCs checked against printed Contents pages: **Gupta Vols 2, 3, 4, 5** (Vol. 4 fully; Vols 2, 3, 5 first 8 chapters match at a steady page offset). Gupta Vol. 5 gap-filled (chapters 1, 5, 8 were garbled by OCR; now 34 chapters).
+- Still to check: Khushwant Vol. 1, Cunningham, Grewal, Narang, Banda biography, Sandhu, Khalsa Generals (auto-detected); fix 4 unreliable; manual TOCs for 7 books with none.

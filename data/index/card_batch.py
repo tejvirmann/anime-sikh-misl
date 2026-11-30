@@ -10,7 +10,7 @@ def groups():
     late=[s for s in rest if s['year'] and s['year']>1830]; lid={s['id'] for s in late}
     return {'main':[s for s in rest if s['id'] not in lid],'late':late}
 def reindex():
-    sm={r['id']:r for r in csv.DictReader(open(X+'/stories_merged.csv'))}; rows=[]
+    sm={s['id']:{'year':s['year'] or '','kind':s['kind'],'pages':len(s['pages']),'books':len(s['books']),'traditions':len(s['tr'])} for s in B.S}; rows=[]
     for f in sorted(glob.glob(R+'/story/cards/S-*.md')):
         t=open(f).read(); i=os.path.basename(f)[:-3]; r=sm[i]
         title=re.search(r'^# S-\d+ · (.+)$',t,re.M).group(1); tl=re.search(r'\*\*TL;DR:\*\* (.+)',t).group(1)

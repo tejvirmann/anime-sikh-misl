@@ -1,5 +1,9 @@
 <div align="center">
 
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/%27Assembly_of_Sikhs_and_Sansar_Chand_of_Kangra%27,_attributed_to_Purkhu_of_Kangra,_ca.1780.jpg?width=1000" alt="Assembly of Sikhs and Sansar Chand of Kangra, c.1780" width="100%">
+
+<sub>Assembly of Sikhs and Sansar Chand of Kangra, attributed to Purkhu of Kangra, c.1780 (Museum of Fine Arts, Boston; via Wikimedia Commons). A period original.</sub>
+
 # ⚔️ Anime Sikh Misl
 
 **A true-to-history anime about the fall and the rise: Banda Singh Bahadur (1708) to the Sikh Empire (1801).** <br>
@@ -37,6 +41,15 @@ Reconnect Sikh and Punjabi youth to their history · be a story the whole world 
 
 Out of scope for now: the Anglo-Sikh Wars and the 1839–49 collapse. The 60-second timeline: [story/TIMELINE.md](story/TIMELINE.md).
 
+## 🎨 The look we are anchoring to
+Accuracy comes from period pictures. Each image is labelled by when it was **made** (see [art/art.md](art/art.md)).
+
+<table><tr>
+<td width="33%"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jassa_Singh_Ramgharia_with_sons.jpg?width=400"><br><sub>Jassa Singh Ramgarhia with sons. Late 1700s, attributed; check dating</sub></td>
+<td width="33%"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%27Maharaja_Sansar_Chand_of_Kangra_Enjoys_Paintings_with_His_Courtiers%27_by_Purkhu_of_Kangra,_ca.1785%E2%80%9390.jpg?width=400"><br><sub>Sansar Chand's court at Kangra, c.1785–90. Period original</sub></td>
+<td width="33%"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Painting_of_a_party_of_Sikhs,_Company_School,_ca.1817.jpg?width=400"><br><sub>A party of Sikhs, Company School, c.1817. A generation later: dress reference only</sub></td>
+</tr></table>
+
 ## 🧭 Where things are
 
 | Folder | What it is | Start here |
@@ -50,7 +63,7 @@ Out of scope for now: the Anglo-Sikh Wars and the 1839–49 collapse. The 60-sec
 
 ## 📖 The `story/` folder, and what is valuable in it
 
-Open **[story/browse.html](story/browse.html)** in a browser. It is a single self-contained page: filter 3,655 stories by kind, how many books tell them, how many independent traditions, year, character, theme and violence level. Click a story to see its summary and exact book and page.
+**Learn by character:** open [story/characters.html](story/characters.html), pick a person, see their stories in time order, click one to read its full card on the right. **Learn by filtering:** open [story/browse.html](story/browse.html) to filter 3,655 stories by kind, how widely told (books and independent traditions), year, character, theme and a 0–3 violence guide for planning kid-friendly episodes.
 
 | Asset | What it is | Use it for | Trust |
 |---|---|---|---|

@@ -18,7 +18,7 @@ input[type=text],input[type=number],select{width:100%;padding:6px 8px;border:1px
 .tag.k{border-color:var(--acc);color:var(--acc)}.det{display:none;margin-top:8px;font-size:14px}.row.open .det{display:block}.det p{margin:6px 0}
 a{color:var(--acc)}button{padding:5px 10px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;cursor:pointer}
 </style></head><body>
-<header><h1>Misl Stories Browser <small id="count"></small></h1><small>Banda Singh Bahadur to the rise of Ranjit Singh. Counts are computed from the books; cards are machine-written and unchecked. Click a title for details.</small></header>
+<header><h1>Misl Stories Browser <small id="count"></small></h1><small><a href="characters.html">Browse by character</a> · Banda Singh Bahadur to the rise of Ranjit Singh. Counts are computed from the books; cards are machine-written and unchecked. Click a title for details.</small></header>
 <main><aside>
 <label>Search</label><input type="text" id="q" placeholder="title, summary or person">
 <label>Kind</label><div class="chk" id="kinds"></div>
@@ -56,7 +56,7 @@ function render(){const r=filt();const max=Math.max(0,Math.ceil(r.length/PAGE)-1
  $('count').textContent=`· ${DATA.length} stories`;$('shown').textContent=`${r.length} match · page ${page+1} of ${max+1}`;
  $('rows').innerHTML=r.slice(page*PAGE,page*PAGE+PAGE).map(d=>`<div class="row"><h3 onclick="this.parentNode.classList.toggle('open')">${esc(d.t)}</h3>
  <div class="meta"><span class="tag k">${d.k}</span><span class="tag">${d.y==null?'undated':(d.e?'~':'')+d.y}</span><span class="tag">${d.tr} tradition${d.tr==1?'':'s'}</span><span class="tag">${d.b} book${d.b==1?'':'s'} · ${d.p} page${d.p==1?'':'s'}</span><span class="tag">violence ${d.v}</span>${d.c?'<span class="tag">card</span>':''} <small>${esc(d.id)}</small></div>
- <div class="det"><p>${esc(d.cd&&d.cd[0]?d.cd[0]:d.s)}</p>${d.cd&&d.cd[1]?`<p>${esc(d.cd[1])}</p>`:''}<p><b>People:</b> ${esc(d.pe.join(', '))}</p><p><b>Where:</b> ${esc(d.w)}</p><p><b>Told as:</b> ${d.vo} · themes: ${esc(d.th.join(', '))}</p>${d.c?`<p><a href="cards/${d.id}.md">Open full card</a></p>`:''}</div></div>`).join('')||'<p>No stories match.</p>'}
+ <div class="det"><p>${esc(d.cd&&d.cd[0]?d.cd[0]:d.s)}</p>${d.cd&&d.cd[1]?`<p>${esc(d.cd[1])}</p>`:''}<p><b>People:</b> ${esc(d.pe.join(', '))}</p><p><b>Where:</b> ${esc(d.w)}</p><p><b>Told as:</b> ${d.vo} · themes: ${esc(d.th.join(', '))}</p>${d.c?`<p><a href="cards/${d.id}.html" target="_blank">Read the full card</a></p>`:''}</div></div>`).join('')||'<p>No stories match.</p>'}
 const redo=()=>{page=0;render()};
 document.querySelectorAll('aside input,aside select').forEach(e=>e.addEventListener('input',redo));
 $('who').addEventListener('keydown',e=>{if(e.key==='Enter'&&$('who').value){chips.add($('who').value);$('who').value='';drawChips();redo()}});

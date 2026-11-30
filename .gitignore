@@ -41,3 +41,4 @@ data/translation/*
 .DS_Store
 !european_involvement_sikh_misls.md
 !story/characters.html
+!story/cards/*.html

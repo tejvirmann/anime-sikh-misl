@@ -39,3 +39,4 @@ data/translation/*
 .venv/
 **/.venv/
 .DS_Store
+!european_involvement_sikh_misls.md

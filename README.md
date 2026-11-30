@@ -2,58 +2,81 @@
 
 # ⚔️ Anime Sikh Misl
 
-**A kids-friendly, high-quality anime about the Sikh Misl period (1708–1849)** <br>
-*Scattered warriors → a confederacy → a kingdom.*
+**A true-to-history anime about the fall and the rise: Banda Singh Bahadur (1708) to the Sikh Empire (1801).** <br>
+*Scattered clans → hard years → a people who chose to stand together.*
 
-`status: research & planning`
+`status: research done, story selection next`
 
 </div>
 
 ---
 
-## 🎯 Vision
-A character-driven anime in the spirit of *Avatar: The Last Airbender* and *Kingdom*. Heroes grow, and every episode carries one clear lesson, in the tradition of sakhis. Theme (shown, never preached): **people who were separated found strength by coming together.**
+## 🔥 Why this exists
+Across the developed world, community has thinned out. People are alone, distrustful, and fighting each other while the real problems go unaddressed. The old systems are tired, new seeds have already sprouted, and the next generation should not be made weaker by the screens that made many of us duller. **Hard times make hard people, and the cycle turns.** We have forgotten our heroes. This show remembers them.
 
-**Goals:** reconnect Sikh and Punjabi youth with their history · earn trust of scholars and institutions (e.g. SGPC) · premiere at gurdwaras across the US · well-known Sikh voice cast.
+It is made for **anyone**, not only Sikhs. A viewer in Tokyo, Lagos or Texas should feel: *these were people like me, in a hard place, who chose each other.*
 
-## 🗺️ Story arcs (draft)
-| Arc | Years |
-|---|---|
-| Survival | 1716–1748 |
-| Coming together (Dal Khalsa) | 1748–1765 |
-| The Confederacy | 1765–1799 |
-| Rise of Ranjit Singh | 1780–1801 |
-| The Empire | 1801–1839 |
-| The Fall | 1839–1849 |
+### What we are making
+- **Many stories, not one.** An ensemble of real people whose own timelines cross: warriors, mothers, bankers, farmers, enemies and outsiders. Like *Kingdom* and *Naruto*, many clans and villages with their own pride, slowly drawn together (in the way Hashirama's and Naruto's worlds are).
+- **Pain, struggle and sacrifice shown honestly.** People forget what was paid. We show it, with care for young viewers.
+- **Setup → release, like a punchline.** Every storyline plants a promise and pays it off: the return of Odysseus, or someone finally doing what they were put here to do, sometimes after generations. That relief is what makes people want to carry it forward.
+- **No lies and no stretching.** Real events are the spine. Where sources disagree, we say so. Any invented element (e.g. a composite viewer-character) goes in a log, never presented as fact.
+- **Art:** simple, light and clear in the manner of *Dragon Ball*, but with **clothing, weapons, architecture, nature and faces accurate to the time and the region**.
 
-> Historical fiction: real events are the spine, inner lives fill the gaps.
+### Goals
+Reconnect Sikh and Punjabi youth to their history · be a story the whole world can love · earn the trust of scholars and institutions (e.g. SGPC) · premiere at gurdwaras and community venues · a strong voice cast.
 
-## 📂 Directions
-
-| | Doc | What's inside |
+## 🗺️ The story we are telling
+| Arc | Years | What changes |
 |---|---|---|
-| 🧭 **Plan** | [PLAN.md](PLAN.md) | Phases, data structure (TOC hierarchy), MCP roadmap |
-| 📜 **History** | [history/history.md](history/history.md) | Sources, triage pipeline, transcripts, timeline ledger, search design |
-| 📚 **Books** | [history/sources.md](history/sources.md) | The 28 books we're using, plus maybes |
-| 📖 **Stories** | [story/stories.md](story/stories.md) | Episode seeds, themes, characters, with source pointers |
-| 🎨 **Art** | [art/art.md](art/art.md) | Reference sources, image store, metadata, style notes |
-| 📖 **Stories, timeline, characters** | [story/CATALOG.md](story/CATALOG.md) | Every story and account with a TL;DR and page citations, plus [timeline](story/TIMELINE.md) and [characters](story/CHARACTERS.md) |
-| 📚 **Sources and how to cite** | [docs/SOURCES.md](docs/SOURCES.md) | Every source, its trust level, and the citation format (`SK2 p.29`) |
-| 🔎 **Search & database** | [docs/SEARCH.md](docs/SEARCH.md) | How the search works, the database, how to query it, the diagram, and every source in it |
-| ✅ **Status** | [history/status.md](history/status.md) | What is done, what was skipped and why, known limits |
+| The Rising and the Fall | 1708–1716 | Banda Singh Bahadur rises, takes Sirhind, is captured and executed |
+| Survival | 1716–1748 | Hunted in jungles and deserts; the Panth reunites; Nadir Shah |
+| Coming together | 1748–1765 | Dal Khalsa, twelve misls; Ghallugharas; Sirhind (1764) and Lahore (1765) |
+| The Confederacy | 1765–1799 | Misls rule, quarrel, ally; Delhi's Red Fort (1783); outsiders arrive |
+| The Rise of Ranjit Singh | 1780–1801 | A boy chief and a kingmaking grandmother-in-law; Lahore (1799); Maharaja (1801) |
+
+Out of scope for now: the Anglo-Sikh Wars and the 1839–49 collapse. The 60-second timeline: [story/TIMELINE.md](story/TIMELINE.md).
+
+## 🧭 Where things are
+
+| Folder | What it is | Start here |
+|---|---|---|
+| `story/` | **The stories** (the most valuable output so far) | [browse.html](story/browse.html) |
+| `art/` | Reference images, art rules, style notes | [art/art.md](art/art.md) |
+| `docs/` | How the sources, search and extraction work | [docs/SOURCES.md](docs/SOURCES.md) |
+| `history/` | Source triage, status, what was skipped and why | [history/status.md](history/status.md) |
+| `data/` | The knowledge base: books, OCR, translations, search index (git-ignored, local only) | [docs/SEARCH.md](docs/SEARCH.md) |
+| `PLAN.md` | The phases and what comes next | [PLAN.md](PLAN.md) |
+
+## 📖 The `story/` folder, and what is valuable in it
+
+Open **[story/browse.html](story/browse.html)** in a browser. It is a single self-contained page: filter 3,655 stories by kind, how many books tell them, how many independent traditions, year, character, theme and violence level. Click a story to see its summary and exact book and page.
+
+| Asset | What it is | Use it for | Trust |
+|---|---|---|---|
+| [browse.html](story/browse.html) | Filterable list of every story found | Hunting for episodes | Machine-made, a search tool |
+| [cards/](story/cards/) | **3,652 story cards** (`S-0001…`): TL;DR, time, place, characters, context, paragraph, where to read it (book, page, how to open), kid notes, visual hooks. `INDEX.csv` is the table. Ranked by how widely a story is told, so `S-0001` is the most-told | Reading a story; checking its source | Machine-written, **unchecked by a person**; 81% have a verified quote |
+| [ALL-STORIES.csv](story/ALL-STORIES.csv) | The same 3,655 stories as a spreadsheet | Sorting and counting | Same |
+| [CATALOG.md](story/CATALOG.md) | ~58 hand-picked stories (wacky, uniting, historic, ugly) with page citations | The shortlist to start from | Checked by hand against pages |
+| [EUROPEANS.md](story/EUROPEANS.md) | Outsiders in the misl world: Thomas, Forster, Samru, Madec, Browne, with each claim in the owner's note verified or corrected | Outsider's-eye stories | **Hand-verified from pages** |
+| [CHARACTERS.md](story/CHARACTERS.md) | Who is who, by side | Cast list | Hand-made |
+| [TIMELINE.md](story/TIMELINE.md) | Banda to the empire, dated, sourced | Story order | Hand-made |
+| [CANDIDATES.md](story/CANDIDATES.md) | Leads not yet verified | Finding more | Unverified |
+| [stories.md](story/stories.md) | Rules for story work + the invented-elements log | Writing | n/a |
+
+**How to trust a card:** each says how many books and independent traditions tell the story. One source only = a lead. Gian Singh and Bhangu count as one tradition (the first draws on the second). Cards from Persian or British sources show the opposition's view. Always open the cited page before you write the scene.
 
 ## 🔎 Search the knowledge base
-Everything we collected (about 30 books, video transcripts, web pages, and English translations of Giani Gian Singh's four Punjabi volumes) is in one local SQLite database, `data/index/search.db`. Full guide, diagram and source list: **[docs/SEARCH.md](docs/SEARCH.md)**.
+About 30 books, 4 video transcripts and web pages, including English translations of Giani Gian Singh's four Punjabi volumes, sit in one local SQLite database (`data/index/search.db`). Guide: [docs/SEARCH.md](docs/SEARCH.md).
 
 ```bash
 cd data
-.venv/bin/python index/search.py "ala singh patiala" -n 5          # keyword search with page citations
-.venv/bin/python index/search.py "sirhind" --src banda             # limit to one source
-sqlite3 index/search.db "select src, count(*) from docs group by src order by 2 desc;"   # inspect the db
+.venv/bin/python index/search.py "ala singh patiala" -n 5     # keyword search with page citations
+.venv/bin/python index/search.py "sirhind" --src banda        # limit to one source
 ```
-Start browsing at `data/index/MASTER-INDEX.md` (every source, then its TOC, then the page). There is no web endpoint yet; the "API" is the CLI plus `data/index/cite.py` (`search`, `cite`, `get_page`). An MCP server is planned.
+Citation format and trust tiers: [docs/SOURCES.md](docs/SOURCES.md). An MCP server is planned.
 
-**Setup on a new machine:** the data folders are git-ignored (copyrighted books, large files), so a fresh clone has the docs and code but not the data. Put an `ANTHROPIC_API_KEY` in `.env` (also ignored) only if you re-run translation.
+**New machine:** data folders are git-ignored (copyrighted books, large files), so a fresh clone has docs, stories and code but not the books. An `ANTHROPIC_API_KEY` in `.env` (ignored) is needed only to re-run extraction.
 
 ## 🔒 Repo
-Private. Tracked: the README, the plan, the direction docs (history, stories, art, search guide, status) and the small scripts that build and query the index. Everything else, including all books, OCR text, translations, the database, `.env` and `.venv`, is git-ignored.
+Private. Tracked: docs, `story/`, small scripts, plans. Ignored: books, OCR text, translations, database, `.env`, `.venv`.

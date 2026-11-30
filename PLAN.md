@@ -2,7 +2,22 @@
 
 Goal: turn scattered links into a **citable, fast-to-query knowledge base** (first used by Claude in this repo, later an MCP for the Sikh community), then use it to write and design the anime.
 
-**Status:** Phases 0–2 done (YouTube captions pending). Phase 3+ start only when the owner says go.
+**Status (30 Nov 2026):** the knowledge base is built (books extracted, translated, indexed, searchable) and 3,655 stories are extracted into cards. **Next is no longer collecting; it is choosing and shaping**: see Phases 6.6–6.9 and the dependency checklist below.
+
+## The goal this plan serves
+An anime for everyone, not only Sikhs: community and coming-together in an age of isolation; many real people whose timelines cross; pain and sacrifice shown honestly; each storyline a **setup and a release**; art simple like *Dragon Ball* but with accurate clothing, nature and places; **nothing invented presented as fact.**
+
+## Dependencies before writing the show
+| Need | State | Where |
+|---|---|---|
+| Stories | 3,655 found, 58 hand-picked, outsider set started | `story/` |
+| Storylines (setup → release) | not started | Phase 6.7 |
+| Characters with real biographies | names and appearances only | Phase 6.8 |
+| Character designs | no | Phase 8 |
+| Locations and sets | no | Phase 6.9 |
+| Costume, weapon and architecture rules by year and region | partial | Phase 8 |
+| Women, common people, and other communities' voices | thin | Phase 7 |
+| Scholar review | no | Phase 10 |
 
 ## Core design: navigate, don't just retrieve
 ```
@@ -99,18 +114,41 @@ Full design: [docs/EXTRACTION-PLAN.md](docs/EXTRACTION-PLAN.md). Output is **sto
 - [x] **Stage 1. Read every page.** Sonnet, slim schema, 6,710 pages → 20,085 story mentions. Cost $37.45. Stored in `data/extract/pages/` (one JSON per page; git-ignored).
 - [x] **Stage 2. Group and count.** Code grouped 15,695 story mentions; a Sonnet step merged fragments into 3,655 stories with counts of pages, books and independent traditions (`story/ALL-STORIES.csv`). Cost $4.59.
 - [x] **Stage 3. Write the cards.** 3,652 of 3,655 stories have a card in `story/cards/` (index: `story/cards/INDEX.csv`); filter page: `story/browse.html`. Cost about $42 (first 300 about $8.80, the rest about $33).
-- [ ] **Stage 4. Check.** Code checks quotes and page numbers; a human reads a sample of cards against the pages.
+- [~] **Stage 4. Check.** Code checks quotes and page numbers; a human reads a sample of cards against the pages.
+
+### Phase 6.6 — Outsider and European stories (added by owner)
+- [x] Verify the owner's note `european_involvement_sikh_misls.md` against the books: several dates and claims corrected → [story/EUROPEANS.md](story/EUROPEANS.md); 6 hand-checked cards (Thomas, Sahib Kaur at Jind, Forster, Samru, Madec at Kumbher, Browne)
+- [ ] Fetch primary texts (Forster 1798, Browne 1788, Thomas 1803) and check the ◻ claims
+- [ ] Other outsider threads: de Boigne/Perron, Father Wendel, Skinner, the court Europeans after 1822
+
+### Phase 6.7 — Storylines: setup and release
+Each storyline is a promise made early and paid late, ideally across lifetimes.
+- [ ] Find **missions**: a person or people who set out to do something that is finished by someone else, later (e.g. Banda's rising 1710 → Sirhind finally taken 1764; the Harmandir destroyed 1762 → rebuilt; the 1708 promise → 1801). Search cards for the setup and the payoff; **record page evidence for both**
+- [ ] For each storyline write: setup, the long wait, the cost, the release, the pages that prove each beat
+- [ ] Tag cards with `setup` / `cost` / `release` roles; check unity-despite-difference stories first (CATALOG section C)
+- [ ] Mark which beats are **documented** and which would need invention (log them)
+
+### Phase 6.8 — Character bibles
+- [ ] Generate per-character timelines from the cards (free: people × year from `ALL-STORIES.csv`); show where lives cross
+- [ ] Hand-write the 30–40 core biographies with sources; note gaps instead of filling them
+- [ ] Fill coverage gaps: women, children, ordinary Sikhs, Muslim and Hindu allies, the opposition as people
+
+### Phase 6.9 — Locations and sets
+- [ ] List every place the chosen stories use (Amritsar, Lahore, Sirhind, Lohgarh, Gurdas Nangal, the jungles, Delhi's Red Fort, Jind, Hansi, Kangra courts, etc.) with year, what stood there, sources
+- [ ] Pair each place with period images (Phase 8)
 
 ### Phase 7 — Maybes
 - [ ] Check TOC of each of the 40 maybes (first pages only), score Misl relevance
 - [ ] Owner reviews the unsure list → promote or drop
 - [ ] Triage the extra research sources in `history.md`
 
-### Phase 8 — Art store (can run parallel to 3–6)
+### Phase 8 — Art store and character designs (can run parallel; needed before episode design)
 - [ ] Decide licence rules per museum
 - [ ] Download only items with clear licences; store links + metadata for the rest
 - [ ] `images/`, `meta/*.json`, `index.csv`; tag by era, person, dress, weapon, place
 - [ ] Reference boards by character and location
+- [ ] Costume, turban, weapon and building guide by year and region (Heath, paintings, travellers' drawings)
+- [ ] Style test: Dragon Ball-simple line and colour on accurate period costume
 - [ ] Mark each as period original vs. later/modern
 
 ### Phase 9 — MCP server

@@ -22,6 +22,9 @@ data/*
 data/index/*
 !data/index/*.py
 !data/index/leads_*.csv
+!data/extract/
+data/extract/*
+!data/extract/stories.csv
 !data/translation/
 data/translation/*
 !data/translation/*.py

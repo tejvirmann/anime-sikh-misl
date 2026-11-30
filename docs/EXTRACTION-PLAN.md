@@ -2,7 +2,7 @@
 
 **Goal:** an accurate snapshot of every story in the misl period (Banda 1708 to the empire's founding and the misls' absorption), so we can choose stories for the anime. Each story gets one **story card**: a TL;DR, the characters, the time, the basic context, one accurate paragraph, and exactly where the full story is. Counts (how often and in how many books each story appears) are computed by code, not guessed.
 
-Status: **designed and piloted on 3 pages; not yet run at scale.** Code: [data/index/extract.py](../data/index/extract.py). Pilot outputs: `data/extract/test/` (git-ignored).
+Status: **Stage 1 done** (6,710 pages read, $37.45). Stages 2–4 in progress. Stage 1 output is raw page records, **not** cards; the cards come from Stage 3. Code: [data/index/extract.py](../data/index/extract.py). Pilot outputs: `data/extract/test/` (git-ignored).
 
 ## The story card (the final product)
 ```

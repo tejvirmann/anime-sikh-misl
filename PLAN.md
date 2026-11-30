@@ -94,6 +94,13 @@ Brings the 7 books Phase 3 could not read into the same page-level format.
 - [ ] Evaluate: 20 test questions. If keyword search misses, add embeddings
 - [ ] `cite()` helper returns "Book, ch., p."
 
+### Phase 6.5 — Story extraction: read every page, build story cards (added by owner)
+Full design: [docs/EXTRACTION-PLAN.md](docs/EXTRACTION-PLAN.md). Output is **story cards**, one per story, each with TL;DR, characters, time, context, a paragraph and the exact book and page. Scope: the misl period, 1708 to the 1820s.
+- [x] **Stage 1. Read every page.** Sonnet, slim schema, 6,710 pages → 20,085 story mentions. Cost $37.45. Stored in `data/extract/pages/` (one JSON per page; git-ignored).
+- [ ] **Stage 2. Group and count.** Code groups mentions into distinct stories and counts pages, books and independent traditions (free). Then a Sonnet confirmation step on the one-line summaries (about $2).
+- [ ] **Stage 3. Write the cards.** Sonnet reads only the pages of each chosen story and writes the card (about 300 stories, about $5–10).
+- [ ] **Stage 4. Check.** Code checks quotes and page numbers; a human reads a sample of cards against the pages.
+
 ### Phase 7 — Maybes
 - [ ] Check TOC of each of the 40 maybes (first pages only), score Misl relevance
 - [ ] Owner reviews the unsure list → promote or drop

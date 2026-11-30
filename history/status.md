@@ -126,3 +126,10 @@ Closed with known limits: 3 of the 4 unreliable auto-TOCs (Nayyar, Prinsep, Seet
 - Fixed the 6 weak queries (spelling variants). Now 49 documented-by-keyword, 1 disputed (Vadda Ghallughara — casualty figures vary).
 - Read top snippets for 9 story-relevant events: 6 support the event (Mani Singh 1738, Massa Ranghar 1739, Taru Singh 1745, Sirhind 1764, Delhi/Red Fort 1783, Jassa Singh's death 1783). 4 are WEAK and need a better page: Tara Singh Wan 1726, Baba Deep Singh 1757, women rescue 1761, Hari Singh Nalwa's death at Jamrud 1837. `events.csv` has a `review` column recording this.
 - The remaining ~40 events: keyword-labelled only, not read. Verify when an episode uses one.
+
+## Gian Singh translations + phases 3-6 refresh (2026-11-29)
+- All four Gian Singh *Twarikh Guru Khalsa* PDFs are now OCRed and machine-translated to English (Claude Sonnet 5.5, batch API): Shamsher Khalsa Pt 1 (Banda, 80 pp), Pt 2 (after Banda, 97 pp), Raj Khalsa Pt 1 (misls and Ranjit Singh, 243 pp), Pt 2 (Phulkian states, 182 pp). Output in data/translation/<dir>/pNNNN.md; old OCR-text versions of repaired pages in <dir>/_ocr_version/.
+- Lessons from batch 1 applied to batch 2: (1) OCR "union" left one giant duplicate line (~400 words) on most Raj Khalsa pages; batch 2 drops duplicate lines over 100 words; (2) pages with English quotations (garbled by Punjabi OCR) are translated from the page image instead (data/translation/imgtr.py). Batch 1 repaired: Raj Khalsa pp 1,2,4,17,79,124,136,147 and Shamsher Pt 2 p 1.
+- Known limits: [unclear] flags (about 3 per page); genealogy-table pages (e.g. Raj Khalsa Pt 2 pp 74, 130) are flattened by OCR and best read from the PDF image; not read by a Punjabi reader.
+- Search index rebuilt (data/index/build_search.py, 7,672 docs, includes the 4 English translations); per-book TOC.md for each; MASTER-INDEX section 1b; name/year maps; events.csv refreshed against the new sources (Gian Singh books count as traditional, not independent). Review column and disputed row preserved.
+- Spend: about $10.3 API credit in total (tests $1.27, batch 1 $5.56, batch 2 $3.01, image-route pages about $0.4).

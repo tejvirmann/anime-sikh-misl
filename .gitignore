@@ -20,6 +20,7 @@ data/*
 !data/index/
 data/index/*
 !data/index/*.py
+!data/index/leads_*.csv
 !data/translation/
 data/translation/*
 !data/translation/*.py

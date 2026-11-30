@@ -107,6 +107,41 @@ Gian Singh retells a **Bandai Sikh tradition**: in Delhi the emperor has Banda t
 
 This **contradicts the documented record**: Ganda Singh (GS-Banda pp.164–165), Khushwant Singh (KS1 p.135) and Gupta (HRG2 pp.54–56) all say Banda was tortured and killed at Delhi in June 1716. So treat it as a **legend of the Bandai Sikhs**, not history. That is what makes it a good story: it shows the Banda/Tatt Khalsa split (B1) was also a split about what happened to Banda. Cross-check: whether Ganda Singh discusses the legend (search "Bandai" in GS-Banda).
 
+
+## Sweep 4: story markers ("it is said", "legend", "prophecy", "miracle", "anecdote", "tradition has it")
+A free search of the in-scope books for phrases that signal a told story. 487 pages matched; all saved in `data/index/leads_markers.csv` (source, page, marker, snippet). I read the snippets for the 165 most relevant and checked six pages in full. **Verified** = I read the page.
+
+### New stories, verified (now also in the catalog as A14–A18)
+- **Ranjit salvages Zaman Shah's guns (1799).** As Zaman Shah retreats, his guns are lost in the flooded Jhelum. Ranjit Singh is said to be promised Lahore if he recovers them, brings back 15 cannon, and is given a robe of honour and legal authority to rule Lahore. *Narang p.297* (tradition: "it is said"). Context for the Lahore story in C9.
+- **The Akali summons the Maharaja.** Ranjit rides through Lahore with the courtesan Moran; the Akali leader Phula Singh denounces him in public and summons him to Amritsar, ordering a flogging. Ranjit volunteers for the punishment and is let off for his humility. *Narang p.354.* (Pair with A7.)
+- **Mohkam Chand bars the gate (1809).** The British envoy Ochterlony asks to see the Lahore fort from inside; Ranjit agrees, but his commander Dewan Mohkam Chand draws his sword and blocks the gate: no foreigner enters. *Seetal p.77.*
+- **The sheep with the ghee pot (1823).** The Maharaja crosses the flooded Indus on horseback; a soldier's sheep with a pot of ghee around its neck crosses beside him. Ranjit notices it and fixes a daily allowance for it. *RK1 p.109.*
+- **Budha Singh "Desi" and his horse.** Ranjit's ancestor Budha Singh fought with Guru Gobind Singh and Banda on a horse so fast he could ride 50–60 kos out and be back by evening; it gave him the name "Desi". *RK1 p.48.*
+
+### A correction to what we already have
+- **B1 / C2 (Tatt Khalsa vs Bandai split) is contested.** Ganda Singh (*Life of Banda Singh*, p.173) says he searched all the Mughal records and found nothing at all to support Bhangu's account of Farrukhsiyar negotiating with Mata Sundari, and notes the Khalsa died "cheerfully" with Banda at Delhi. So the feud is a Sikh *tradition* (Bhangu, Gian Singh), not confirmed history. Catalog entries B1 and C2 now say so.
+
+### Unverified leads from the snippets (◻)
+- **Nadir Shah's prophecy:** "these rebels will take possession of your country" (*KS1 p.144*; *JassaAhl p.46*; SK2 p.34).
+- **Guru Gobind Singh's Sirhind prophecy,** the bricks scattered or thrown in the Sutlej and the site ploughed with donkeys, "fulfilled" in 1764 (*HRG2 p.220*; *JassaAhl pp.148–149*; *TS-GS p.180*).
+- **Kapur Singh calls Jassa Singh "Padshah"** (*TS-GS p.129*; *HRG2 p.184*), and Jassa's disputed coin (*Persian p.39*).
+- **A Sikh restraint story:** after the 1762 massacre the Sikhs "did not destroy one prisoner in cold blood" (*KS1 p.175*; *Narang p.213*; *JassaAhl p.138*).
+- **George Forster's 1783 prediction** that a Sikh ruler would rise (*JassaAhl p.235*); **Tehmash Khan's prophecy** (*JassaAhl p.146*).
+- **Tara Singh of Van** as a countryside legend (*KS1 p.140*); a man flinging his turban before Yahya Khan and vowing to go bareheaded (*KS1 p.147*).
+- **Ranjit Singh's dialogue with Moran** (*KS1 p.316*); the Akali calligraphist anecdote (*KS1 p.318*).
+- **A "half-Sikh" convert** (*KS1 p.192*): who?
+- **Banda's miracles:** drawing out his own beard when asked for a miracle (*GS-Banda pp.114–116*); the rumour that he makes gold (*SK1 p.15*); the widow, the bride and a young man (*GS-Banda p.162*); the quarrel with Binod Singh over "a frivolous cause" (*GS-Banda p.148*); Farrukhsiyar summoning the Sikhs about Baj Singh (*GS-Banda p.166*).
+- **Siege of Gurdas Nangal horrors and the beard-cutting order** (*Narang pp.221–225*).
+- **Zamzama, the giant Bhangi gun, hauled from Lahore to Kasur (1807–10)** (*Narang p.313*).
+- **Ranjit refuses Holkar's alliance offer (1805)** (*Narang p.327*); **Ranjit nearly refuses to sign the 1809 treaty** (*Narang pp.335–336*).
+- **The Pathan chief who paid 80,000 rupees and five horses to be rid of the Sikh army** (*Prinsep p.242*); **Gulab Singh Bhangi drinks himself to death** (*Prinsep p.241*).
+- **Subeg Singh's persecution** and **Bhai Taru Singh's prophecy** as told by Bhangu (*Bhangu pp.282–284, 374*).
+- **Hari Singh Nalwa:** vows and hardships (*HSN-Sandhu p.34, p.139*; *HSN-Nayyar p.23*).
+- **Sada Kaur "one of the most artful and ambitious of her sex"** (*Narang p.293*; *BriefMisl p.13*).
+
+## Where the raw sweep data is
+`data/index/leads_headings.csv` (1,471 chapter headings from every book TOC), `leads_names.csv` (514 recurring names, flagged by whether the catalog mentions them), `leads_markers.csv` (487 story-marker pages). Regenerate with `python index/sweep.py`.
+
 ## Known holes in the sweeps
 - Headings of RK2 (Phulkian states, Faridkot, Kapurthala) and Bhangu's chapters have **not** been swept; Gupta vol. 2–4, Ganda Singh's Banda, Khushwant Singh and Narang were swept at chapter level only (Sweep 3), not page by page.
 - Both sweeps only find what the books label. Stories buried inside a chapter are missed. A full read by a model (pass 3) is the only way to catch those.

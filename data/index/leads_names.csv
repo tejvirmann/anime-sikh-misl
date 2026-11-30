@@ -1,0 +1,543 @@
+name,books,mentions,in_catalog
+Ahmad Shah,20,838,True
+Jassa Singh,19,1192,True
+Ranjit Singh,17,3063,True
+Hari Singh,19,657,True
+Guru Gobind Singh,19,547,True
+Nadir Shah,19,190,True
+Ram Singh,19,116,False
+Karam Singh,18,328,False
+Ganda Singh,18,234,True
+Wazir Khan,18,222,True
+Maharaja Ranjit Singh,17,479,True
+Amar Singh,17,383,False
+Tara Singh,17,361,True
+Jai Singh,17,351,True
+Gulab Singh,17,296,True
+Jodh Singh,17,200,False
+Gobind Singh,17,151,True
+Sahib Singh,16,464,False
+The Shah,16,199,False
+Bhag Singh,15,220,False
+Jahan Khan,15,219,False
+Fateh Singh,15,165,True
+Sukha Singh,15,162,True
+Kharak Singh,15,141,True
+Sham Singh,15,96,True
+Lehna Singh,15,94,True
+Dharam Singh,15,59,False
+"Guru
+Gobind Singh",15,38,False
+Charat Singh,14,390,True
+Mahan Singh,14,328,False
+Banda Singh,14,323,True
+Zain Khan,14,166,True
+Kapur Singh,14,145,True
+Gurbakhsh Singh,14,138,False
+Lakhpat Rai,14,132,True
+Jhanda Singh,14,130,False
+Bhai Mani Singh,14,129,True
+Ajit Singh,14,113,False
+Muzaffar Khan,14,92,False
+Adina Beg,13,257,True
+Sardar Jassa Singh,13,199,False
+Hira Singh,13,176,False
+Bahadur Shah,13,155,True
+Gurdit Singh,13,141,False
+Nawab Kapur Singh,13,124,True
+Budh Singh,13,124,False
+Khafi Khan,13,113,False
+Abdus Samad Khan,13,70,True
+Muhammad Khan,13,64,True
+Teja Singh,13,59,False
+Nahar Singh,13,55,False
+Murtaza Khan,13,35,False
+Sangat Singh,13,35,False
+Baghel Singh,12,465,True
+Gian Singh,12,163,True
+Dal Singh,12,102,False
+Muhammad Shah,12,58,False
+Zorawar Singh,12,46,False
+"Guru Gobind
+Singh",12,31,False
+Ahmed Shah,11,355,False
+Sher Singh,11,225,True
+Sardar Hari Singh,11,157,False
+Sada Kaur,11,150,True
+Ratan Singh,11,147,False
+Ala Singh,11,120,True
+Guru Ram Das,11,80,False
+Desa Singh,11,60,False
+Kahan Singh,11,55,False
+Jiwan Singh,11,37,False
+Khushal Singh,11,30,False
+Shah Nawaz Khan,11,29,False
+Gurdial Singh,11,24,False
+Nand Singh,11,23,False
+Giani Gian Singh,10,526,False
+Sansar Chand,10,154,False
+Kaura Mal,10,82,True
+Mehtab Singh,10,77,True
+Ram Das,10,67,False
+Nasir Khan,10,67,False
+Samad Khan,10,67,True
+"Jassa
+Singh",10,56,False
+Guru Har Rai,10,51,False
+Jaspat Rai,10,50,True
+Bagh Singh,10,40,False
+Dera Ghazi Khan,10,36,False
+Ali Khan,10,35,False
+Dera Ismail Khan,10,34,False
+"Hari
+Singh",10,33,False
+Emperor Bahadur Shah,10,29,False
+Sadhu Singh,10,26,False
+Suraj Mal,10,26,False
+Gurmukh Singh,10,24,False
+Jamal Khan,10,19,False
+Timur Shah,9,298,True
+Adina Beg Khan,9,286,False
+Gujar Singh,9,199,True
+Zakariya Khan,9,132,True
+Maha Singh,9,126,True
+Raja Gulab Singh,9,114,False
+Ahmad Khan,9,90,False
+Prince Kharak Singh,9,85,False
+Guru Amar Das,9,81,False
+Bute Shah,9,81,False
+Milkha Singh,9,72,False
+Mohar Singh,9,70,False
+Mohkam Chand,9,69,True
+Charhat Singh,9,64,False
+Prince Sher Singh,9,64,True
+Gujjar Singh,9,61,True
+Najib Khan,9,54,False
+Nihal Singh,9,52,True
+Binod Singh,9,42,False
+Dasaundha Singh,9,40,False
+Chet Singh,9,39,True
+Amir Khan,9,35,False
+Bir Singh,9,33,False
+Suchet Singh,9,32,True
+Mali Singh,9,31,False
+Attar Singh,9,30,False
+Isa Khan,9,30,False
+Rai Singh,9,27,False
+Gopal Singh,9,26,False
+Ghazi Khan,9,25,False
+The Khan,9,23,False
+Jujhar Singh,9,22,False
+Mukhlis Khan,9,15,False
+Zabita Khan,8,278,True
+"Ranjit
+Singh",8,197,False
+Dhian Singh,8,162,True
+Bhai Taru Singh,8,155,True
+Lal Singh,8,120,True
+Rattan Singh,8,119,False
+Raja Bhag Singh,8,99,False
+Diwan Singh,8,86,False
+Fateh Khan,8,85,False
+Daulat Khan,8,85,False
+Baj Singh,8,84,False
+Emperor Shah,8,65,False
+Ram Rai,8,62,False
+Azim Khan,8,59,False
+Baba Ala Singh,8,57,True
+Muhammad Amin Khan,8,56,False
+Khushwaqt Rai,8,51,False
+Moti Ram,8,51,False
+Atar Singh,8,45,False
+Sobha Singh,8,43,True
+Shams Khan,8,43,False
+Jahandar Shah,8,41,False
+Bhai Lal Singh,8,41,False
+Karora Singh,8,40,False
+Raj Kaur,8,40,False
+Himmat Singh,8,39,False
+Akali Phula Singh,8,39,True
+Jaswant Singh,8,39,False
+Jabbar Khan,8,38,False
+Bhawani Das,8,37,False
+Sardar Charat Singh,8,35,False
+Rustam Khan,8,33,False
+Darbara Singh,8,32,False
+"Ahmad
+Shah",8,31,False
+Bota Singh,8,30,True
+Ali Singh,8,29,False
+Deep Singh,8,27,True
+Budha Singh,8,24,False
+Daya Ram,8,22,False
+Prem Singh,8,21,False
+Khazan Singh,8,20,False
+Dhanna Singh,8,20,False
+"Jai
+Singh",8,19,False
+Sujan Singh,8,19,False
+Kirpal Singh,8,18,False
+Saadat Khan,8,18,False
+Aslam Khan,8,17,False
+Amir Singh,8,17,False
+Ahmed Khan,8,16,False
+Guru Ram,8,16,False
+Sodhi Wadbhag Singh,8,15,False
+Ishar Singh,8,14,False
+When Shah,8,13,False
+Baba Sahib Singh,8,12,False
+Nanak Guru Gobind Singh,8,12,False
+Bijai Singh,8,12,False
+Raja Amar Singh,7,126,False
+Subeg Singh,7,112,False
+Jawahir Singh,7,105,False
+Raja Sahib Singh,7,95,False
+Amar Das,7,84,False
+Jawahar Singh,7,84,False
+Raja Dhian Singh,7,81,False
+Tej Singh,7,79,True
+Khushhal Singh,7,74,False
+Yahiya Khan,7,73,True
+Phula Singh,7,53,True
+Qasim Khan,7,53,False
+Kabuli Mal,7,47,False
+Chain Singh,7,43,False
+Sarbuland Khan,7,40,False
+Sahib Kaur,7,39,False
+Raja Hira Singh,7,35,False
+Zaman Shah,7,34,True
+Amin Khan,7,34,False
+Baba Banda Singh,7,33,False
+Din Khan,7,30,False
+Kirpa Ram,7,29,False
+Abdullah Khan,7,29,False
+Baba Deep Singh,7,28,False
+Ran Singh,7,28,False
+Nawab Muzaffar Khan,7,27,False
+Mehtab Kaur,7,26,False
+Kashmira Singh,7,26,False
+Sohan Singh,7,22,False
+Sahib Rai,7,21,False
+Husain Khan,7,21,False
+Afzal Khan,7,20,False
+"Charat
+Singh",7,19,False
+Mit Singh,7,19,False
+Saif Ali Khan,7,18,False
+Iradat Khan,7,17,False
+Sardar Karam Singh,7,17,False
+Bhikhan Khan,7,15,False
+Kahn Singh,7,13,False
+Jagat Singh,7,13,False
+Santokh Singh,7,12,False
+Hamid Khan,7,12,False
+Gajpat Singh,6,171,False
+Ranjeet Singh,6,130,False
+Dost Muhammad Khan,6,78,False
+Diwan Mohkam Chand,6,75,False
+Shahnawaz Khan,6,65,False
+Haqiqat Singh,6,62,False
+The Singh,6,59,False
+Mani Singh,6,58,True
+Raja Sansar Chand,6,57,False
+Har Rai,6,53,False
+Taru Singh,6,51,True
+Ganesh Das,6,50,False
+Yar Muhammad Khan,6,50,True
+Maharaja Sher Singh,6,47,False
+Kartar Singh,6,42,False
+Hamir Singh,6,41,False
+Raja Gajpat Singh,6,41,False
+Sultan Khan,6,37,False
+Tahmas Khan,6,36,False
+Sardar Jodh Singh,6,36,False
+Jalal Khan,6,35,False
+Jamadar Khushal Singh,6,35,False
+Firoz Khan,6,33,False
+Prithi Chand,6,32,False
+Yahya Khan,6,32,False
+Muhammad Azim Khan,6,32,False
+Sita Ram,6,28,False
+Khushwant Singh,6,27,True
+Chand Kaur,6,27,True
+Sujan Rai,6,25,False
+Sri Chand,6,25,False
+Kamwar Khan,6,25,False
+Rani Chand Kaur,6,24,False
+Ganga Ram,6,24,False
+Shyam Singh,6,24,False
+Daya Singh,6,22,False
+"Maharaja Ranjit
+Singh",6,22,False
+Madho Singh,6,21,False
+Sardar Attar Singh,6,21,False
+Gurbaksh Singh,6,20,True
+Alam Khan,6,20,False
+Fauja Singh,6,20,False
+Jafar Khan,6,19,False
+Sher Shah,6,19,False
+Bhai Ram Singh,6,19,False
+Haji Khan,6,19,False
+Raja Suchet Singh,6,18,False
+Bhai Tara Singh,6,18,False
+Buddha Singh,6,17,False
+Taimur Shah,6,16,False
+Hari Ram,6,16,False
+Chanda Singh,6,16,False
+Ismail Khan,6,16,False
+Natha Singh,6,16,False
+Bhai Fateh Singh,6,15,False
+Bedi Sahib Singh,6,15,False
+Multana Singh,6,14,False
+Bhim Singh,6,14,True
+Munim Khan,6,13,False
+Buland Khan,6,13,False
+Sardar Nihal Singh,6,13,False
+Jit Singh,6,13,True
+Kaur Singh,6,13,False
+Bhai Desu Singh,6,13,False
+Miri Singh,6,12,False
+Sarfraz Khan,6,12,False
+Kishan Singh,6,12,False
+Chuhar Singh,6,11,False
+Usman Khan,6,11,False
+"Wazir
+Khan",6,10,False
+Duni Chand,6,10,False
+Raja Bhim Chand,6,10,False
+Runjeet Singh,5,203,False
+Bhanga Singh,5,162,False
+Desu Singh,5,88,False
+Sultan Muhammad Khan,5,72,False
+Sher Muhammad Khan,5,52,False
+Jaimal Singh,5,47,False
+Dewan Kaura Mal,5,44,True
+Nidhan Singh,5,37,False
+Bhagwan Singh,5,36,False
+Sardar Jai Singh,5,36,False
+Pind Dadan Khan,5,35,False
+Bibi Sahib Kaur,5,35,False
+Mahtab Singh,5,34,False
+Kesar Singh,5,30,False
+Maharaja Amar Singh,5,29,False
+Sardar Bhag Singh,5,28,False
+Haqiqat Rai,5,27,True
+Maharaja Kharak Singh,5,27,False
+Sardar Sham Singh,5,27,False
+Shahbaz Singh,5,23,False
+Muqarrab Khan,5,23,False
+Dalip Singh,5,22,False
+Dulcha Singh,5,22,False
+Mehar Singh,5,22,False
+Madho Das,5,21,False
+Deva Singh,5,21,False
+Painda Khan,5,20,False
+Diwan Moti Ram,5,19,False
+Man Singh,5,19,False
+"Ahmed
+Shah",5,18,False
+Bahawal Khan,5,18,False
+Sardar Chattar Singh,5,18,False
+Todar Mal,5,18,False
+Emperor Muhammad Shah,5,18,False
+Surat Singh,5,18,False
+Sarup Singh,5,18,False
+Chandu Shah,5,17,False
+Beg Khan,5,17,False
+Hashmat Khan,5,17,False
+Chattar Singh,5,16,False
+Dadan Khan,5,16,False
+Bhim Chand,5,15,False
+"Jahan
+Khan",5,15,False
+"Adina
+Beg Khan",5,15,False
+"Tara
+Singh",5,15,False
+Akbar Shah,5,15,False
+Baba Binod Singh,5,15,False
+Diwan Lakhpat Rai,5,15,False
+Hukam Singh,5,14,False
+Hasan Khan,5,14,False
+Ghulam Qadir Khan,5,14,False
+When Ahmad Shah,5,13,False
+Zulfiqar Khan,5,13,False
+Badar Singh,5,12,False
+Badan Singh,5,12,False
+Chhajja Singh,5,12,False
+Ibrahim Khan,5,12,False
+Sardar Amar Singh,5,12,False
+Bahadur Singh,5,11,False
+Akbar Khan,5,11,False
+Dharam Das,5,10,False
+"Abdus
+Samad Khan",5,10,False
+"Nasir
+Khan",5,10,False
+Sant Singh,5,10,False
+Sawan Singh,5,10,False
+Alha Singh,4,205,False
+Najaf Khan,4,196,False
+Sardar Fateh Singh,4,119,False
+Lahna Singh,4,112,False
+Rae Singh,4,106,False
+Guru Govind Singh,4,68,False
+Abdul Ahad Khan,4,50,False
+Kapoor Singh,4,47,False
+Raja Ala Singh,4,45,False
+Dewan Mohkam Chand,4,44,True
+Kanwar Nau Nihal Singh,4,44,False
+Dip Singh,4,43,False
+Nau Nihal Singh,4,34,True
+Mihan Singh,4,32,False
+General Hari Singh,4,31,False
+Gyan Singh,4,30,False
+Rani Sada Kaur,4,30,False
+Partap Singh,4,30,False
+Ratan Kaur,4,29,False
+"Amar
+Singh",4,28,False
+Sadiq Beg,4,26,False
+Afrasiyab Khan,4,26,False
+Sardar Desa Singh,4,26,False
+Sardar Gurbakhsh Singh,4,26,False
+Jahandad Khan,4,25,False
+Dalel Singh,4,24,False
+Wazir Fateh Khan,4,23,False
+Bhup Singh,4,23,False
+Wazir Singh,4,23,False
+Daya Kaur,4,22,False
+Jawala Singh,4,22,False
+Wadbhag Singh,4,22,False
+Jain Khan,4,22,False
+Peshawara Singh,4,21,False
+"Maharaja
+Ranjit Singh",4,21,False
+Mahabat Khan,4,21,False
+Jawahar Mal,4,21,False
+Naudh Singh,4,20,False
+Dhir Mal,4,20,False
+Ratan Chand,4,20,False
+Dewan Lakhpat Rai,4,20,False
+Diwan Kaura Mal,4,19,False
+Islam Khan,4,19,False
+Sudh Singh,4,19,False
+"Sahib
+Singh",4,18,False
+Momin Khan,4,18,False
+Raja Sher Singh,4,18,False
+Bhagat Singh,4,18,False
+Sardul Singh,4,18,False
+Jahan Dad Khan,4,17,False
+Diwan Chand,4,17,True
+Misr Diwan Chand,4,17,True
+Sada Singh,4,17,False
+Hukma Singh,4,16,False
+Maharaja Dalip Singh,4,16,False
+"Mahan
+Singh",4,16,False
+Gulsher Khan,4,16,False
+Ghulam Muhammad Khan,4,16,False
+Bhai Baljinder Singh,4,16,False
+Bhuma Singh,4,15,False
+When Ranjit Singh,4,15,False
+"Baghel
+Singh",4,15,False
+Sardar Lehna Singh,4,15,False
+"Adina Beg
+Khan",4,14,False
+Dewan Moti Ram,4,14,False
+Shah Wali Khan,4,14,False
+Dilawar Khan,4,14,False
+Anand Ram,4,13,False
+Misr Dewan Chand,4,13,False
+Murad Khan,4,13,False
+Ranjodh Singh,4,13,False
+Sudha Singh,4,13,False
+Sardar Budh Singh,4,13,False
+Sardar Gulab Singh,4,13,False
+Bhagat Lakshman Singh,4,12,False
+"Gulab
+Singh",4,12,False
+Pratap Singh,4,12,False
+Koer Singh,4,12,False
+"Zabita
+Khan",4,11,False
+Mohan Singh,4,11,False
+Makhan Shah,4,11,False
+Bhai Mehtab Singh,4,11,False
+Yar Khan,4,11,False
+Ajai Singh,4,10,False
+Sarfaraz Khan,4,10,False
+Hardas Singh,4,10,False
+Hakumat Singh,4,10,False
+Asad Khan,4,10,False
+Sardar Khan,4,10,False
+Sardar Ala Singh,3,54,False
+Rane Khan,3,48,False
+Maharaja Duleep Singh,3,43,False
+Raja Jaswant Singh,3,38,False
+Mahtab Kaur,3,35,False
+Sawan Mal,3,35,False
+Nawab Kapoor Singh,3,34,False
+Sardar Baghel Singh,3,34,False
+Lai Singh,3,33,False
+Nodh Singh,3,32,False
+Sardar Sher Singh,3,31,False
+Dost Mohammad Khan,3,29,False
+Sukhchain Singh,3,29,False
+Rustamdil Khan,3,26,False
+Raja Raghbir Singh,3,26,False
+Derah Ismail Khan,3,25,False
+Wafadar Khan,3,24,False
+Shah Vali Khan,3,23,False
+Pir Muhammad Khan,3,22,False
+Akali Phoola Singh,3,21,False
+Diwan Bhawani Das,3,20,False
+Duleep Singh,3,20,True
+Ghamand Chand,3,19,False
+Rani Aas Kaur,3,19,False
+Anirodh Chand,3,18,False
+"Banda
+Singh",3,18,False
+Mohammad Khan,3,18,False
+Sardar Jhanda Singh,3,18,False
+Aman Khan,3,18,False
+Jaban Khan,3,17,False
+Sadiq Beg Khan,3,17,False
+Shuja Khan,3,17,False
+Maharaja Sahib Singh,3,17,False
+Bahadur Khan,3,16,False
+Aghar Khan,3,16,False
+Sayyid Ahmad Khan,3,16,False
+Qutb Khan,3,15,False
+Peshaura Singh,3,14,False
+Gharib Das,3,14,False
+Govind Singh,3,14,False
+Sardar Charhat Singh,3,14,False
+Sardar Jaimal Singh,3,14,False
+Sardar Jiwan Singh,3,14,False
+Maharaja Mahinder Singh,3,14,False
+Faizullah Khan,3,13,False
+Lakhmir Singh,3,13,False
+Phoola Singh,3,13,False
+Sardar Sahib Singh,3,13,False
+But Ranjit Singh,3,12,False
+Mansa Singh,3,12,False
+Shah Niwaz Khan,3,12,False
+Sardar Kahn Singh,3,12,False
+Gur Das,3,11,False
+"Bhag
+Singh",3,11,False
+"Mohar
+Singh",3,11,False
+Yaqub Ali Khan,3,11,False
+Narain Das,3,11,False
+Nasir Ali Khan,3,11,False
+Jahandar Khan,3,11,False
+Nawab Khan,3,11,False
+Mohammed Shah,3,10,False
+"Gajpat
+Singh",3,10,False
+Sardar Tej Singh,3,10,False
+Nur Khan,3,10,False

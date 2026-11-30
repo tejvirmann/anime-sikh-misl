@@ -21,15 +21,16 @@ sets=json.load(open(X+'/merged.json'))['sets']; sm={r['title']:r for r in []}
 mer=list(csv.DictReader(open(X+'/stories_merged.csv')))
 cards={os.path.basename(f)[:-3] for f in glob.glob(R+'/story/cards/S-*.md')}
 w=csv.writer(open(R+'/story/ALL-STORIES.csv','w',newline=''))
-w.writerow(['id','title','year','kind','pages','books','traditions','violence_max','summary','people','where (book pages)','card'])
+w.writerow(['id','title','year','kind','pages','books','traditions','violence_max','themes','voice','summary','people','where (book pages)','card'])
 for r in mer:
     us=[unit(m) for g in r['member_groups'].split() if g in cl for m in cl[g]]
     if not us: continue
+    th=','.join(t for t,_ in collections.Counter(t for u in us for t in u.get('themes',[])).most_common(3)); vo=collections.Counter(u.get('voice') for u in us).most_common(1)[0][0]
     best=max(us,key=lambda u:len(u.get('summary','')))
     ppl=collections.Counter(p.get('n','') for u in us for p in u.get('people',[]) if isinstance(p,dict)).most_common(5)
     per=collections.defaultdict(set)
     for u in us:
         n=re.sub(r'\D','',u['_loc']); per[ab(u['_src'])].add(int(n) if n and u['_loc'].startswith('pdf') else u['_loc'])
     where='; '.join(f"{a} p.{','.join(map(str,sorted(v,key=str)[:6]))}" for a,v in sorted(per.items(),key=lambda x:-len(x[1])))
-    w.writerow([r['id'],r['title'],r['year'],r['kind'],r['pages'],r['books'],r['traditions'],r['violence_max'],best.get('summary',''),', '.join(p for p,_ in ppl),where,'yes' if r['id'] in cards else ''])
+    w.writerow([r['id'],r['title'],r['year'],r['kind'],r['pages'],r['books'],r['traditions'],r['violence_max'],th,vo,best.get('summary',''),', '.join(p for p,_ in ppl),where,'yes' if r['id'] in cards else ''])
 print('rows',len(mer))

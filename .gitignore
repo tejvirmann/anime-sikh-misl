@@ -13,6 +13,7 @@
 !story/
 !story/*.md
 !story/ALL-STORIES.csv
+!story/browse.html
 !story/cards/
 !story/cards/*
 !docs/

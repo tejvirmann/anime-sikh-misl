@@ -4,7 +4,9 @@ Reads extract/merged.json + clusters; Sonnet writes each card from ONLY the page
 import sys,os,re,json,csv,sqlite3,collections,statistics,concurrent.futures as cf
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import extract_batch as E
-X=E.X; R=os.path.abspath(X+'/../..'); N=int(sys.argv[1]) if len(sys.argv)>1 else 300
+X=E.X; R=os.path.abspath(X+'/../..')
+try: N=int(sys.argv[1])
+except Exception: N=300
 M=[('shamsher-khalsa-part1','SK1','Shamsher Khalsa Part 1 (English machine translation of Twarikh Guru Khalsa)','Giani Gian Singh, 1892','traditional','shamsher-1-banda'),
 ('shamsher-khalsa-part2','SK2','Shamsher Khalsa Part 2 (English machine translation)','Giani Gian Singh, 1892','traditional','shamsher'),
 ('raj-khalsa-part1','RK1','Raj Khalsa Part 1 (English machine translation)','Giani Gian Singh, 1892','traditional','raj-khalsa'),
@@ -61,9 +63,6 @@ for n,s in enumerate(S,1): s['id']=f"S-{n:04d}"
 w=csv.writer(open(X+'/stories_merged.csv','w',newline='')); w.writerow(['id','title','year','kind','mentions','pages','books','traditions','violence_max','voices','member_groups'])
 for s in S: w.writerow([s['id'],s['title'],s['year'] or '',s['kind'],len(s['us']),len(s['pages']),len(s['books']),len(s['tr']),s['viol'],dict(s['voices']),' '.join(s['ids'])])
 print('merged stories',len(S),'| in 2+ traditions',sum(len(s['tr'])>=2 for s in S))
-pick=[s for s in S if s['year'] is None or s['year']<=1830][:N]
-done={f[:-3] for f in os.listdir(R+'/story/cards') if f.endswith('.md')} if os.path.isdir(R+'/story/cards') else set()
-pick=[s for s in pick if s['id'] not in done]; print('to write',len(pick),'(skipping',len(done),'already done)')
 SYS="""You write one STORY CARD for a kids' anime research library on the Sikh misl period (1708 to the early 1800s). You get the pages from the books that tell this story. Use ONLY those pages. Never add outside knowledge. Where books differ, say how. Mark what is legend or 'it is said'. Be accurate, plain and concrete.
 Return ONLY JSON: {"title":"","tldr":"one sentence","time":{"as_written":"","year_ce":int|null,"period":"e.g. 'Ranjit Singh's rise'"},"place":"",
 "characters":[{"name":"","role":"in this story","side":"sikh|mughal|afghan|hindu|british|maratha|other"}],
@@ -71,7 +70,7 @@ Return ONLY JSON: {"title":"","tldr":"one sentence","time":{"as_written":"","yea
 "how_told":"documented|traditional|legend|mixed","agreement":"where the books agree or differ, 1-3 sentences, or 'only one source'",
 "quote":{"text":"verbatim from one page, max 25 words","page":"the id of that page"},
 "kid_notes":{"violence":0-3,"adaptable":true|false,"notes":""},"tags":[],"visual_hooks":[],"best_page":"id of the page with the fullest telling","doubts":"OCR/translation doubts or null"}"""
-def build(s):
+def prep(s):
     per=collections.defaultdict(collections.Counter)
     for u in s['us']: per[u['_src']][u['_loc']]+=1
     srcs=sorted(per,key=lambda b:-sum(per[b].values()))[:6]; chosen=[]
@@ -81,6 +80,9 @@ def build(s):
     for k,(b,loc) in enumerate(chosen,1):
         t=pagetext(b,loc)[:5500]; pid=f"P{k}"; idx[pid]=(b,loc,t); txt.append(f"[{pid}] {meta(b)[1]} {loc}\n{t}")
     prompt=f"Story (working title): {s['title']}\n\nPAGES:\n\n"+"\n\n".join(txt)
+    return prompt,idx
+def build(s):
+    prompt,idx=prep(s)
     for att in range(3):
         try:
             r=E.C.with_options(timeout=150,max_retries=2).messages.create(model=E.MODEL,max_tokens=3500,system=SYS,thinking={"type":"between_tools"},output_config={"effort":"low"},messages=[{"role":"user","content":prompt}])
@@ -109,13 +111,18 @@ def render(s,j,idx):
     if j.get('doubts'): L.append(f"**Doubts:** {j['doubts']}")
     L+=['',f"_Status: unchecked (machine-written from the pages above; human review pending)._"]
     return '\n'.join(L),qok
-with cf.ThreadPoolExecutor(8) as ex:
-    for fut in cf.as_completed([ex.submit(build,s) for s in pick]):
-        s,j,idx,a,b=fut.result()
-        ti+=a; to+=b
-        if not j: fail+=1; continue
-        md,qok=render(s,j,idx); open(f"{R}/story/cards/{s['id']}.md",'w').write(md)
-        idxrows.append([s['id'],j['title'],j['tldr'],s['year'] or '',s['kind'],len(s['pages']),len(s['books']),len(s['tr']),s['viol'],qok,','.join(j.get('tags',[]))])
-import glob
-w=csv.writer(open(R+'/story/cards/INDEX.csv','w',newline='')); w.writerow(['id','title','tldr','year','kind','pages','books','traditions','violence','quote_ok','tags']); w.writerows(sorted(idxrows))
-print('cards',len(idxrows),'failed',fail,'quote verified',sum(r[9] for r in idxrows),'cost $',round((ti*2+to*10)/1e6,2))
+if __name__=='__main__':
+    pick=[s for s in S if s['year'] is None or s['year']<=1830][:N]
+    done={f[:-3] for f in os.listdir(R+'/story/cards') if f.endswith('.md')} if os.path.isdir(R+'/story/cards') else set()
+    pick=[s for s in pick if s['id'] not in done]; print('to write',len(pick),'(skipping',len(done),'already done)')
+    with cf.ThreadPoolExecutor(8) as ex:
+        for fut in cf.as_completed([ex.submit(build,s) for s in pick]):
+            s,j,idx,a,b=fut.result()
+            ti+=a; to+=b
+            if not j: fail+=1; continue
+            md,qok=render(s,j,idx); open(f"{R}/story/cards/{s['id']}.md",'w').write(md)
+            idxrows.append([s['id'],j['title'],j['tldr'],s['year'] or '',s['kind'],len(s['pages']),len(s['books']),len(s['tr']),s['viol'],qok,','.join(j.get('tags',[]))])
+    import glob
+    w=csv.writer(open(R+'/story/cards/INDEX.csv','w',newline='')); w.writerow(['id','title','tldr','year','kind','pages','books','traditions','violence','quote_ok','tags']); w.writerows(sorted(idxrows))
+    print('cards',len(idxrows),'failed',fail,'quote verified',sum(r[9] for r in idxrows),'cost $',round((ti*2+to*10)/1e6,2))
+    

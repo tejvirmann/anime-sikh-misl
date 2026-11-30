@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""Build story/browse.html: one self-contained page to filter all stories. Run again after new cards/years."""
+import os,re,json,csv,glob
+D=os.path.dirname(os.path.abspath(__file__)); X=D+'/../extract'; R=os.path.abspath(D+'/../..')
+rows=list(csv.DictReader(open(R+'/story/ALL-STORIES.csv')))
+nm=json.load(open(X+'/name_map.json')) if os.path.exists(X+'/name_map.json') else {}
+ye=json.load(open(X+'/year_est.json')) if os.path.exists(X+'/year_est.json') else {}
+cards={}
+for f in glob.glob(R+'/story/cards/S-*.md'):
+    t=open(f).read(); i=os.path.basename(f)[:-3]
+    tl=re.search(r'\*\*TL;DR:\*\* (.+)',t); par=re.search(r'\*\*Context:\*\*.*?\n\n(.+?)\n\n\*\*How it is told',t,re.S)
+    cards[i]=[tl.group(1) if tl else '', par.group(1).strip() if par else '']
+out=[]
+for r in rows:
+    ppl=[]; 
+    for p in r['people'].split(', '):
+        p=nm.get(p.strip(),p.strip())
+        if p and p not in ppl: ppl.append(p)
+    y=int(r['year']) if r['year'] else None; est=False
+    if y is None and isinstance(ye.get(r['id']),dict) and ye[r['id']].get('y'): y=int(ye[r['id']]['y']); est=True
+    out.append(dict(id=r['id'],t=r['title'],y=y,e=est,k=r['kind'],p=int(r['pages']),b=int(r['books']),tr=int(r['traditions']),v=int(r['violence_max'] or 0),
+      th=[x for x in r['themes'].split(',') if x],vo=r['voice'],s=r['summary'],pe=ppl,w=r['where (book pages)'],c=r['id'] in cards,cd=cards.get(r['id'])))
+HTML=open(D+'/browse_template.html').read().replace('/*DATA*/[]',json.dumps(out,ensure_ascii=False))
+open(R+'/story/browse.html','w').write(HTML); print('stories',len(out),'with cards',len(cards),'dated',sum(o['y'] is not None for o in out),'(estimated',sum(o['e'] for o in out),')')

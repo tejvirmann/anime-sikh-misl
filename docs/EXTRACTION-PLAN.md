@@ -64,7 +64,7 @@ visual_hooks  flooded river · sheep with ghee pot · Maharaja on foot in the wa
 
 ## How we get there: four stages
 
-**Stage 1. Read every page (cheap, wide).** Each page of the in-scope books is sent once to a model, which returns the story units on that page as JSON: title, kind, date, place, people, a one-line summary, how it is told ("it is said" etc.), themes, violence level, a short verbatim quote, and flags for "continues from the previous page / on to the next". Pages with no story return nothing. **6,564 pages are worth reading** (293 are too short, such as covers and blanks). Sources: the 25 in-scope books. Out of scope: Anglo-Sikh Wars, post-1839 volumes, Heath's army book, Shaheeds Part II.
+**Stage 1. Read every page (cheap, wide).** Each page of the in-scope books is sent once to a model, which returns the story units on that page as JSON: title, kind, date, place, people, a one-line summary, how it is told ("it is said" etc.), themes, violence level, a short verbatim quote, and flags for "continues from the previous page / on to the next". Pages with no story return nothing. **6,564 pages are worth reading** (293 are too short, such as covers and blanks). Sources: the 24 in-scope books. Out of scope: Anglo-Sikh Wars, post-1839 volumes, Heath's army book, Shaheeds Part II.
 
 **Stage 2. Group (the counting step).**
 1. Code clusters unit records that look like the same story (shared people, place, year, title words), using the glossary names so "Kapur Singh", "Kapoor Singh" and "Nawab Kapur Singh" collide.

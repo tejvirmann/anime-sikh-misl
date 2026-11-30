@@ -121,3 +121,8 @@ Closed with known limits: 3 of the 4 unreliable auto-TOCs (Nayyar, Prinsep, Seet
 - **Phase 5:** `data/index/events.csv` — 50 events 1708–1849, built by script from keyword queries (`events_seed.tsv` in scratchpad; dates and event wording from general knowledge, citations from search). Label rule: **documented** = ≥2 non-traditional books hit (44); **traditional** = hits only from Bhangu/Gian Singh/videos/martyr books (4); **unsupported** = no hit (2).
 - **Not yet verified:** the label means "keywords co-occur in ≥2 books", NOT "a human/Claude read the passage and it confirms the event". Treat as a lead list. "Disputed" label not assigned yet. Weak rows to fix: Tara Singh Wan 1726, Gujrat 1849 (no hits; likely spelling variants), Kup 1762, Chappar Chiri, 1733 nawabship, Abdali Diwali 1762.
 - Video-vs-book flagging: events found only in videos get "traditional/unsupported".
+
+### Phase 5/6 follow-up
+- Fixed the 6 weak queries (spelling variants). Now 49 documented-by-keyword, 1 disputed (Vadda Ghallughara — casualty figures vary).
+- Read top snippets for 9 story-relevant events: 6 support the event (Mani Singh 1738, Massa Ranghar 1739, Taru Singh 1745, Sirhind 1764, Delhi/Red Fort 1783, Jassa Singh's death 1783). 4 are WEAK and need a better page: Tara Singh Wan 1726, Baba Deep Singh 1757, women rescue 1761, Hari Singh Nalwa's death at Jamrud 1837. `events.csv` has a `review` column recording this.
+- The remaining ~40 events: keyword-labelled only, not read. Verify when an episode uses one.

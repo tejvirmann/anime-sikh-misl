@@ -12,6 +12,8 @@
 !art/art.md
 !story/
 !story/*.md
+!story/cards/
+!story/cards/*
 !docs/
 !docs/SEARCH.md
 !docs/SOURCES.md

@@ -139,9 +139,38 @@ A free search of the in-scope books for phrases that signal a told story. 487 pa
 - **Hari Singh Nalwa:** vows and hardships (*HSN-Sandhu p.34, p.139*; *HSN-Nayyar p.23*).
 - **Sada Kaur "one of the most artful and ambitious of her sex"** (*Narang p.293*; *BriefMisl p.13*).
 
+
+## Sweep 5: Raj Khalsa Part 2 (Phulkian states, Faridkot, Kapurthala) and Bhangu's *Sri Gur Panth Prakash* (episodes 82–169)
+All ◻ unchecked. Headings are in `leads_headings.csv`. The Phulkian states (Patiala, Nabha, Jind) are the Sikh chiefs *south* of the Sutlej, who in the end chose the British rather than Ranjit Singh (see KS1 ch.12–13). Gupta argues they were never a true misl (HRG4 ch.9); Gian Singh (RK2 "Misl 11") counts them as one.
+
+### Raj Khalsa Part 2: new leads (by RK2 section number)
+- **A woman prime minister: Bibi Sahib Kaur becomes Wazir of Patiala (§59), fights the Marathas and wins (§60)**, with her brother Raja Sahib Singh later at odds with her (§66). Also the departure of Rani Hukam (§45), the battle of Bibi Ranjit Kaur (§46), and the conduct of Bibi Rajinder Kaur (§56). **This is the best women's material found so far.** (A related note: RK2 p.33 "The Death of Rani Hukman", who was herself present in the battle.)
+- **Rai Alyas asks George Thomas for help; Thomas attacks Jind (§64–68).** Same Irish adventurer as in HRG3 ch.18.
+- **Ala Singh's rise (§6–22):** "Phul receives a boon" (§2), the war of the Sidhu clan (§1), Ala Singh imprisoned and released (§15), the founding of Patiala (§16), his death (§22).
+- **Baghel Singh attacks Patiala (§25)**, the same chief who entered Delhi's Red Fort. Sikh against Sikh.
+- **Himmat Singh's rebellion and the Marathas' mischief (§23, 29)** and Sahib Singh Simru (§30).
+- **Faridkot:** the imprisonment of Hamir Singh; "God is near, the stick is near" (a sub-heading of the Faridkot account); the murder of Rani Deso; Raja Sangat Singh's conduct.
+- **Kapurthala (Ahluwalia family):** "The reason for becoming a Kalal [distiller]" (the origin of the Ahluwalia name, a source of taunts at Jassa Singh); the deeds of Jassa Singh; **Fateh Singh and the exchange of turbans with Ranjit Singh (§16 of that section)**; Mr Metcalfe's coming to the Lion of the Punjab; Pahara Singh's cunning.
+- **Lord Lake and Jaswant Rao Holkar (§89–90)** from the Nabha and Patiala side; the Maharaja's visits to the region (§113); the agreement of the Lahore Sarkar with the English Sarkar.
+
+### Bhangu: episode titles
+Bhangu's volume 2 (episodes 82–169) is the tradition's own telling of the Misl story. Notable titles:
+- **Nihang Gurbakhsh Singh (ep.156)**: his vow to die defending Harmandir Sahib (Bhangu intro p.26 calls it a "unique legend"). Check against the 1764 Abdali attack.
+- **Sadiq Beg's betrayal in friendship (ep.126).**
+- **The Valour of Kaura Mal (ep.121)** (matches C7), **Ahmad Shah Abdali and Sukha Singh (ep.123)**, **Adina Beg and Sodhi Vadbhag Singh (ep.124)**, **Marathas and the Khalsa (ep.125)**.
+- **The slaughter of Jassu (Jaspat Rai) (ep.115)** and **the Chhota Ghallughara at Parol and Kathuha (ep.116)**: Bhangu's version of A11.
+- **The destined death of Lakhu and Shah Nawaz (ep.119).**
+- **The rift between the Khalsa Panth and the Brars (ep.137), Kapoora Brar (ep.139), the slaughter at Morinda (ep.140):** a Sikh–Sikh quarrel of the 1760s; Kapura's death "as the Guru's prophecy came true" (Bhangu p.586–588).
+- **The robbing of Luxmi Narayan Kshatriya (ep.141)** and **Hathu Singh Majhail (ep.130)**, **Mit Singh the martyr (ep.133)**, **Dileramian (ep.143–144).**
+- **Sirhind: the capture of Sarbuland Khan (ep.149), the slaughter of Zain Khan (ep.150), a memorial at Sirhind (ep.152), the handing over of Sirhind (ep.153)**; **Jawahar Mal of Bharatpur (ep.157)** and **Deeg, Ghumer and Bharatpur (ep.163)**.
+- **The Khalsa's petition heard in the Divine Court (ep.95)**; **Nawab Khan Bahadur's painful death (ep.112)** (Taru Singh's prophecy); **Khanu Nawab and Zakaria Khan (ep.96)**.
+- **Sham Singh's misl and Bunga Sham Singh (ep.160, 169).**
+
+**Not yet swept:** Bhangu volume 1 is not in the knowledge base; this volume starts at episode 82. Bhangu's second episode range is in his PDF only by title.
+
 ## Where the raw sweep data is
 `data/index/leads_headings.csv` (1,471 chapter headings from every book TOC), `leads_names.csv` (514 recurring names, flagged by whether the catalog mentions them), `leads_markers.csv` (487 story-marker pages). Regenerate with `python index/sweep.py`.
 
 ## Known holes in the sweeps
-- Headings of RK2 (Phulkian states, Faridkot, Kapurthala) and Bhangu's chapters have **not** been swept; Gupta vol. 2–4, Ganda Singh's Banda, Khushwant Singh and Narang were swept at chapter level only (Sweep 3), not page by page.
+- Gupta vol. 2–4, Ganda Singh's Banda, Khushwant Singh and Narang were swept at chapter level only (Sweep 3), not page by page.
 - Both sweeps only find what the books label. Stories buried inside a chapter are missed. A full read by a model (pass 3) is the only way to catch those.

@@ -12,6 +12,11 @@ for f in sorted(glob.glob(D+'/books/*/TOC.md')):
         if m: rows.append((b,m.group(1),m.group(2),'pdf p.'+m.group(3))); continue
         m=re.match(r'^- \*\*(\d+)\.\*\* (.+?) — (pdf p\.\d+)',l)
         if m: rows.append((b,m.group(1),m.group(2),m.group(3)))
+# Bhangu has no generated TOC: take episode titles from its printed contents (pdf p.6-8)
+for loc in ('pdf p.6','pdf p.7','pdf p.8'):
+    t=c.execute("select text from docs where src like 'sri-gur-panth%' and loc=?",(loc,)).fetchone()[0]
+    t=re.sub(r'[ .…]{2,}',' ',t)
+    for n,ti in re.findall(r'(\d{2,3}) Episode ([^0-9]{3,90})',t): rows.append(('sri-gur-panth-prakash-volume-2',n,ti.replace('About ','').strip(),'contents '+loc))
 w=csv.writer(open(D+'/leads_headings.csv','w',newline='')); w.writerow(['src','n','title','loc','in_scope']); 
 for r in rows: w.writerow(list(r)+[inscope(r[0])])
 print('headings',len(rows))

@@ -1,5 +1,7 @@
 # Story catalog: the Misl period (Banda Singh Bahadur 1708 → Maharaja Ranjit Singh 1801)
 
+**Scope:** misl period and how it merged into the Sikh Empire (about 1708–1820s). B7, B8, B9 and D16 (after 1839, Anglo-Sikh Wars) are **out of scope**, kept only for reference. More unchecked leads are in [CANDIDATES.md](CANDIDATES.md).
+
 A first sweep of every story and account worth considering, with a one-line TL;DR, who is in it, and exactly where to read it. Filter this later; nothing here is a final pick.
 
 Citations use the abbreviations in [docs/SOURCES.md](../docs/SOURCES.md), with PDF page numbers (`SK2 p.29` = Shamsher Khalsa Part 2, PDF page 29). Companion files: [TIMELINE.md](TIMELINE.md) (order of events) and [CHARACTERS.md](CHARACTERS.md).

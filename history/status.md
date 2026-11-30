@@ -96,3 +96,17 @@ Scope chosen by owner: translate only the sections behind the story seeds, not e
 
 ## ✅ Phase 4 closed (29 Nov 2026)
 Closed with known limits: 3 of the 4 unreliable auto-TOCs (Nayyar, Prinsep, Seetal) now point to the printed `CONTENTS.md` as authoritative; Jassa Singh Ahluwalia keeps its 7 detected chapters (no printed contents). Chapter summaries only for Gupta Vol. 4 — skipped for the rest to save effort; Phase 5 cites by page, so not blocking.
+
+## ⏭️ Skipped / deferred (revisit later)
+**Phase 4**
+- Chapter summaries for all books except Gupta Vol. 4 (incl. Gupta Vols 2, 3, 5, Bhangu, Khushwant, Cunningham, etc.).
+- Chapter lists for books with no printed Contents: *Brief History of Misls*, Cunningham, Jassa Singh Ahluwalia (only 7 auto-detected chapters), *Khalsa Generals*, Martyrs Part II.
+- Auto-detected TOCs for Nayyar, Prinsep, Seetal left incomplete (printed `CONTENTS.md` used instead, not merged into the TOC).
+- Punjabi books: only translated section titles in the index, no chapter summaries; Sham Singh Attariwala chapter structure not built.
+**Phase 3 / earlier**
+- *Anglo-Sikh Wars* (Punjabi) not OCR'd.
+- Video naming corrections not checked against the audio at each timestamp.
+- Visual spot-check of the final Punjabi OCR not done.
+- Story-first translation incomplete (Shamsher Khalsa §47–49, §54, §66, §86, §115–118, §121, §124–125, §146; Raj Khalsa §3–33 etc.; Sham Singh Sobraon chapters).
+- 2 Commons detail-image links (Jai Singh Kanhaiya, Tara Singh Ghaiba) still need a retry.
+- 5 "maybe" books and extra research sources (Phase 7) not started.

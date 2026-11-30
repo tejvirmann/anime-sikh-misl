@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build story/browse.html: one self-contained page to filter all stories. Run again after new cards/years."""
+"""Build story/explore.html: one self-contained page to filter all stories. Run again after new cards/years."""
 import os,re,json,csv,glob
 D=os.path.dirname(os.path.abspath(__file__)); X=D+'/../extract'; R=os.path.abspath(D+'/../..')
 rows=list(csv.DictReader(open(R+'/story/ALL-STORIES.csv')))
@@ -20,5 +20,5 @@ for r in rows:
     if y is None and isinstance(ye.get(r['id']),dict) and ye[r['id']].get('y'): y=int(ye[r['id']]['y']); est=True
     out.append(dict(id=r['id'],t=r['title'],y=y,e=est,k=r['kind'],p=int(r['pages']),b=int(r['books']),tr=int(r['traditions']),v=int(r['violence_max'] or 0),
       th=[x for x in r['themes'].split(',') if x],vo=r['voice'],s=r['summary'],pe=ppl,w=r['where (book pages)'],c=r['id'] in cards,cd=cards.get(r['id'])))
-HTML=open(D+'/browse_template.html').read().replace('/*DATA*/[]',json.dumps(out,ensure_ascii=False))
-open(R+'/story/browse.html','w').write(HTML); print('stories',len(out),'with cards',len(cards),'dated',sum(o['y'] is not None for o in out),'(estimated',sum(o['e'] for o in out),')')
+HTML=open(D+'/explore_template.html').read().replace('/*DATA*/[]',json.dumps(out,ensure_ascii=False))
+open(R+'/story/explore.html','w').write(HTML); print('stories',len(out),'with cards',len(cards),'dated',sum(o['y'] is not None for o in out),'(estimated',sum(o['e'] for o in out),')')

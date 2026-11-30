@@ -54,7 +54,7 @@ Accuracy comes from period pictures. Each image is labelled by when it was **mad
 
 | Folder | What it is | Start here |
 |---|---|---|
-| `story/` | **The stories** (the most valuable output so far) | [browse.html](story/browse.html) |
+| `story/` | **The stories** (the most valuable output so far) | [explore.html](story/explore.html) | **The one window**: people, filters, story list and card reader together | Everything below, in one place | Machine-made, a search tool |
 | `art/` | Reference images, art rules, style notes | [art/art.md](art/art.md) |
 | `docs/` | How the sources, search and extraction work | [docs/SOURCES.md](docs/SOURCES.md) |
 | `history/` | Source triage, status, what was skipped and why | [history/status.md](history/status.md) |
@@ -63,12 +63,11 @@ Accuracy comes from period pictures. Each image is labelled by when it was **mad
 
 ## 📖 The `story/` folder, and what is valuable in it
 
-**Learn by character:** open [story/characters.html](story/characters.html), pick a person, see their stories in time order, click one to read its full card on the right. **Learn by filtering:** open [story/browse.html](story/browse.html) to filter 3,655 stories by kind, how widely told (books and independent traditions), year, character, theme and a 0–3 violence guide for planning kid-friendly episodes.
+**One window for everything:** run `open story/explore.html`. Pick a person on the left (or search, or filter by how widely a story is told, year, kind, theme), the middle shows the matching stories in time order, and clicking a story opens its full card on the right. Click a name on a card to jump to that person. The intensity guide (0–3, rough, set by the model reading the pages) is only for planning kid-friendly episodes.
 
 | Asset | What it is | Use it for | Trust |
 |---|---|---|---|
-| [browse.html](story/browse.html) | Filterable list of every story found | Hunting for episodes | Machine-made, a search tool |
-| [characters.html](story/characters.html) | Click a character: every story they are in, in time order, and who they meet most | Learning the cast, finding where lives cross | Machine-made, a search tool |
+| [explore.html](story/explore.html) | **The one window**: people, filters, story list and card reader together | Everything below, in one place | Machine-made, a search tool |
 | [cards/](story/cards/) | **3,652 story cards** (`S-0001…`): TL;DR, time, place, characters, context, paragraph, where to read it (book, page, how to open), kid notes, visual hooks. `INDEX.csv` is the table. Ranked by how widely a story is told, so `S-0001` is the most-told | Reading a story; checking its source | Machine-written, **unchecked by a person**; 81% have a verified quote |
 | [ALL-STORIES.csv](story/ALL-STORIES.csv) | The same 3,655 stories as a spreadsheet | Sorting and counting | Same |
 | [CATALOG.md](story/CATALOG.md) | ~58 hand-picked stories (wacky, uniting, historic, ugly) with page citations | The shortlist to start from | Checked by hand against pages |

@@ -1,6 +1,6 @@
 # 📖 Stories
 
-**Start with:** [CATALOG.md](CATALOG.md) (all stories and accounts, with TL;DRs and page citations) · [TIMELINE.md](TIMELINE.md) (order of events, Banda to 1801) · [CHARACTERS.md](CHARACTERS.md) · [../docs/SOURCES.md](../docs/SOURCES.md) (sources and how to cite).
+**Start with:** [cards/INDEX.csv](cards/INDEX.csv) (300 story cards) · [ALL-STORIES.csv](ALL-STORIES.csv) (all 3,655 stories found, with a one-line summary and book and page for each) · [CATALOG.md](CATALOG.md) (all stories and accounts, with TL;DRs and page citations) · [TIMELINE.md](TIMELINE.md) (order of events, Banda to 1801) · [CHARACTERS.md](CHARACTERS.md) · [../docs/SOURCES.md](../docs/SOURCES.md) (sources and how to cite).
 
 Story ideas for the anime, each tied to where it can be checked. **Everything here is an idea, not a verified fact.** The first list of seeds came from general memory in an early planning chat; the source pointers show where to confirm or correct each one. A pointer to a section title means the section exists, not that I have read it yet.
 

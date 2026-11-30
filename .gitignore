@@ -12,6 +12,7 @@
 !art/art.md
 !story/
 !story/*.md
+!story/ALL-STORIES.csv
 !story/cards/
 !story/cards/*
 !docs/

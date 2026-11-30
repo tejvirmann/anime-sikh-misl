@@ -10,6 +10,7 @@ for f in glob.glob(R+'/story/cards/S-*.md'):
     t=open(f).read(); i=os.path.basename(f)[:-3]
     tl=re.search(r'\*\*TL;DR:\*\* (.+)',t); par=re.search(r'\*\*Context:\*\*.*?\n\n(.+?)\n\n\*\*How it is told',t,re.S)
     cards[i]=[tl.group(1) if tl else '', par.group(1).strip() if par else '']
+LK=json.load(open(X+'/links.json'))
 out=[]
 for r in rows:
     ppl=[]; 
@@ -19,6 +20,6 @@ for r in rows:
     y=int(r['year']) if r['year'] else None; est=False
     if y is None and isinstance(ye.get(r['id']),dict) and ye[r['id']].get('y'): y=int(ye[r['id']]['y']); est=True
     out.append(dict(id=r['id'],t=r['title'],y=y,e=est,k=r['kind'],p=int(r['pages']),b=int(r['books']),tr=int(r['traditions']),v=int(r['violence_max'] or 0),
-      th=[x for x in r['themes'].split(',') if x],vo=r['voice'],s=r['summary'],pe=ppl,w=r['where (book pages)'],c=r['id'] in cards,cd=cards.get(r['id'])))
+      th=[x for x in r['themes'].split(',') if x],vo=r['voice'],s=r['summary'],pe=ppl,w=r['where (book pages)'],c=r['id'] in cards,cd=cards.get(r['id']),nx=LK['nx'].get(r['id']),pv=LK['pv'].get(r['id']),rl=LK['rl'].get(r['id'],[])))
 HTML=open(D+'/explore_template.html').read().replace('/*DATA*/[]',json.dumps(out,ensure_ascii=False))
 open(R+'/story/explore.html','w').write(HTML); print('stories',len(out),'with cards',len(cards),'dated',sum(o['y'] is not None for o in out),'(estimated',sum(o['e'] for o in out),')')

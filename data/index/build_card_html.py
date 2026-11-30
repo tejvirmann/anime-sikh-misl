@@ -15,6 +15,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui}main
 def inl(s):
     s=E_(s)
     s=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',s)
+    s=re.sub(r'\[(.+?)\]\((S-\d+)\.md\)',r'<a href="\2.html" target=_self>\1</a>',s)
     s=re.sub(r'`(.+?)`',r'<code>\1</code>',s)
     s=re.sub(r'(?<![\w])_(.+?)_(?![\w])',r'<i>\1</i>',s)
     return s
@@ -46,6 +47,6 @@ for p in sorted(glob.glob('story/cards/S-*.md')):
         i+=1
     if ul:o.append('</ul>')
     id_=os.path.basename(p)[:-3]
-    open(p[:-3]+'.html','w').write(f'<!doctype html><title>{id_}</title>{CSS}<main><div class=bar><a href="../explore.html">Back to the explorer</a></div>'+'\n'.join(o)+'</main>')
+    open(p[:-3]+'.html','w').write(f'<!doctype html><title>{id_}</title>{CSS}<main><div class=bar><a href="../explore.html">Back to the explorer</a></div>'+'\n'.join(o)+'</main><script>if(parent!==window)document.querySelector(".bar").style.display="none"</script>')
     n+=1
 print(n)

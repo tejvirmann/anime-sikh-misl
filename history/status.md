@@ -110,3 +110,8 @@ Closed with known limits: 3 of the 4 unreliable auto-TOCs (Nayyar, Prinsep, Seet
 - Story-first translation incomplete (Shamsher Khalsa §47–49, §54, §66, §86, §115–118, §121, §124–125, §146; Raj Khalsa §3–33 etc.; Sham Singh Sobraon chapters).
 - 2 Commons detail-image links (Jai Singh Kanhaiya, Tara Singh Ghaiba) still need a retry.
 - 5 "maybe" books and extra research sources (Phase 7) not started.
+
+## 🔎 Search + maps (built 29 Nov 2026; local in `data/index/`)
+- `python3 data/index/search.py "bota singh" -n 10 [--src bhangu]` — SQLite FTS5 over all book pages, 4 video chunks and 8 web pages (7,070 docs; AND/OR/phrase supported). Returns source, PDF page / timestamp, snippet.
+- `data/index/maps/<source>.md` — per source: name → pages list (from the 92-entity glossary) and year (1700–1849) → pages list. 28 files.
+- Caveats: pages are PDF pages (printed numbers differ); Punjabi books are searchable only by Gurmukhi/titles; entity map misses names not in the glossary. This pulls Phase 6's core forward; Phase 6 still needs the 20-question test and `cite()`.

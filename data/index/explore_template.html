@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misl Explorer</title>
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--m:#6b6b66;--c:#fff;--l:#dedcd3;--a:#a8501c}
+@media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#ecebe5;--m:#9a998f;--c:#1f1f1c;--l:#34332e;--a:#e08a52}}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr;grid-template-columns:270px 400px 1fr}
+header{grid-column:1/4;padding:8px 14px;border-bottom:1px solid var(--l);display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}h1{margin:0;font-size:17px}small,.m{color:var(--m)}
+.col{overflow:auto;border-right:1px solid var(--l);padding:10px;min-height:0}#rd{padding:0;border:0;overflow:auto}#det{padding:14px 22px 60px;display:none;font-size:15.5px;line-height:1.55;max-width:900px}#det h2{margin:0 0 4px;font-size:21px;line-height:1.25}/*CARDCSS*/
+label{display:block;font-size:11px;color:var(--m);margin:10px 0 3px;text-transform:uppercase;letter-spacing:.04em}
+input[type=text],input[type=number],select{width:100%;padding:6px 8px;border:1px solid var(--l);border-radius:6px;background:var(--c);color:var(--fg);font:inherit}
+.chk label{display:inline-flex;gap:4px;align-items:center;margin:2px 8px 2px 0;font-size:13px;color:var(--fg);text-transform:none;letter-spacing:0}
+.two{display:flex;gap:6px}details{margin-top:8px}summary{cursor:pointer;font-weight:600}
+.pp{display:flex;justify-content:space-between;padding:4px 7px;border-radius:6px;cursor:pointer}.pp:hover{background:var(--c)}#plist{max-height:34vh;overflow:auto;border:1px solid var(--l);border-radius:6px;margin-top:4px}
+.chip{display:inline-block;background:var(--a);color:#fff;border-radius:12px;padding:1px 9px;margin:2px 4px 2px 0;font-size:12px;cursor:pointer}
+.row{background:var(--c);border:1px solid var(--l);border-radius:8px;padding:8px 10px;margin-bottom:6px;cursor:pointer}.row:hover{border-color:var(--a)}.row.on{outline:2px solid var(--a)}
+.row b{font-size:14px}.meta{font-size:12px;color:var(--m);margin-top:2px}.y{display:inline-block;min-width:44px;color:var(--a);font-weight:600}
+button{padding:5px 10px;border:1px solid var(--l);background:var(--c);color:var(--fg);border-radius:6px;cursor:pointer}a{color:var(--a)}
+.empty{display:flex;height:100%;align-items:center;justify-content:center;color:var(--m);padding:30px;text-align:center}
+body.viz{grid-template-columns:270px 1fr 440px}#tabs button.on{background:var(--a);color:#fff;border-color:var(--a)}#viz{display:none}body.viz #viz{display:block}body.viz #listpane{display:none}#viz svg{display:block}.nav{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.nav button{font-size:12.5px;text-align:left;max-width:100%}
+@media(max-width:1000px){body{display:block;height:auto}.col{height:60vh;border-right:0;border-bottom:1px solid var(--l)}#rd{height:90vh}}
+#viz{overflow:hidden}.vc{margin:6px 0;font-size:13px;line-height:1.7}.vc label{margin-right:12px;display:inline-flex;gap:4px;align-items:center;text-transform:none;color:var(--fg);font-size:13px;letter-spacing:0}.vc input[type=range]{width:90px}.vc select{width:auto;display:inline}.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin:4px 0}.lg span{cursor:pointer}.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}.selbox{background:var(--c);border:1px solid var(--l);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:13px}
+</style></head><body>
+<header><h1>Misl Explorer</h1><span id="tabs"><button data-v="list">Stories</button> <button data-v="time">Timeline lanes</button> <button data-v="net">People network</button> <button data-v="chain">Story chains</button></span><small id="count"></small><small>Banda Singh Bahadur to Ranjit Singh. Counts come from the books; cards are machine-written and unchecked. Years marked ~ are estimates.</small></header>
+<div class="col" id="left">
+<label>Search</label><input type="text" id="q" placeholder="title, summary or person">
+<label>People <small>(click to filter; click again to add more)</small></label><input type="text" id="who" placeholder="find a person"><div id="plist"></div>
+<details open><summary>How widely told</summary>
+<label>Independent traditions (min)</label><input type="number" id="trmin" min="0" value="0">
+<label>Pages (min)</label><input type="number" id="pmin" min="0" value="0">
+<label>Books (min)</label><input type="number" id="bmin" min="0" value="0"></details>
+<details><summary>When</summary><label>Years</label><div class="two"><input type="number" id="y0" placeholder="from"><input type="number" id="y1" placeholder="to"></div>
+<div class="chk"><label><input type="checkbox" id="und" checked> undated</label><label><input type="checkbox" id="est" checked> estimated (~)</label></div></details>
+<details><summary>What kind</summary><label>Kind</label><div class="chk" id="kinds"></div><label>Theme</label><div class="chk" id="themes"></div><label>How it is told</label><div class="chk" id="voices"></div></details>
+<details><summary>Planning for kids</summary><label>Intensity guide (rough, 0 none to 3 graphic; model's judgement)</label><select id="vmax"><option value="3">any</option><option value="2">up to 2</option><option value="1">up to 1</option><option value="0">0 only</option></select></details>
+<label>Most popular stories of the misl period (1708–1820)</label><select id="top"><option value="0">all stories</option><option value="5">top 5</option><option value="20">top 20</option><option value="50">top 50</option><option value="100">top 100</option><option value="200">top 200</option></select><div class="m" style="font-size:12px;margin-top:3px">Popular = told by the most independent traditions, then books, then pages. Not the same as the best story.</div>
+<label>Sort</label><select id="sort"><option value="tr">most widely told</option><option value="y">year (oldest first)</option><option value="p">most pages</option></select>
+<p><button id="reset">Reset all</button></p></div>
+<div class="col" id="mid"><div id="vizbar"></div><div id="viz"></div><div id="listpane"><div id="chips"></div><div class="m" id="shown"></div><div id="rows"></div><p><button id="more">Show more</button></p></div></div>
+<div class="col" id="rd"><div class="empty" id="ph">Pick a person or filter on the left, then click a story to read its full card here.</div><div id="det"></div></div>
+<script>/*D3*/</script><script>
+const DATA=/*DATA*/[];const SIDES=/*SIDES*/{};const CARDZ=/*CARDS*/"";const $=id=>document.getElementById(id);let chips=[],lim=100,cur=null;
+const RK={};DATA.filter(d=>d.y!=null&&d.y>=1708&&d.y<=1820).sort((a,b)=>b.tr-a.tr||b.b-a.b||b.p-a.p).forEach((d,i)=>RK[d.id]=i+1);
+const uniq=f=>[...new Set(DATA.flatMap(f))].filter(Boolean).sort();
+const boxes=(id,v)=>{$(id).innerHTML=v.map(x=>`<label><input type=checkbox value="${x}"> ${x}</label>`).join('')};
+boxes('kinds',uniq(d=>[d.k]));boxes('themes',uniq(d=>d.th));boxes('voices',uniq(d=>[d.vo]));
+const cnt={};DATA.forEach(d=>d.pe.forEach(p=>cnt[p]=(cnt[p]||0)+1));const P=Object.entries(cnt).filter(e=>e[1]>=3).sort((a,b)=>b[1]-a[1]);
+const BYID={};DATA.forEach(d=>BYID[d.id]=d);const T=id=>BYID[id]?(BYID[id].y?BYID[id].y+' · ':'')+BYID[id].t:id;let VIEW='list',CUR=[];
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sel=id=>[...$(id).querySelectorAll('input:checked')].map(i=>i.value);
+function plist(){const q=$('who').value.toLowerCase();$('plist').innerHTML=P.filter(e=>e[0].toLowerCase().includes(q)).slice(0,80).map(e=>`<div class=pp data-p="${esc(e[0])}"><span>${esc(e[0])}</span><small>${e[1]}</small></div>`).join('')||'<div class=pp>no match</div>'}
+function filt(){const q=$('q').value.toLowerCase(),K=sel('kinds'),T=sel('themes'),V=sel('voices'),tr=+$('trmin').value,pm=+$('pmin').value,bm=+$('bmin').value,
+ y0=$('y0').value?+$('y0').value:null,y1=$('y1').value?+$('y1').value:null,und=$('und').checked,est=$('est').checked,vm=+$('vmax').value,tp=+$('top').value;
+ const r=DATA.filter(d=>{if(q&&!(d.t+' '+d.s+' '+d.pe.join(' ')).toLowerCase().includes(q))return 0;if(K.length&&!K.includes(d.k))return 0;
+ if(T.length&&!T.some(t=>d.th.includes(t)))return 0;if(V.length&&!V.includes(d.vo))return 0;if(tp&&!(RK[d.id]<=tp))return 0;if(d.tr<tr||d.p<pm||d.b<bm||d.v>vm)return 0;
+ if(d.y==null){if(!und)return 0}else{if(d.e&&!est)return 0;if(y0!=null&&d.y<y0)return 0;if(y1!=null&&d.y>y1)return 0}
+ for(const c of chips)if(!d.pe.includes(c))return 0;return 1});
+ const s=$('sort').value;r.sort((a,b)=>s==='tr'?(b.tr-a.tr||b.b-a.b||b.p-a.p):s==='y'?((a.y??9999)-(b.y??9999)||b.tr-a.tr):b.p-a.p);
+ if(tp&&s==='tr')r.sort((a,b)=>RK[a.id]-RK[b.id]);else if(chips.length&&s==='tr')r.sort((a,b)=>((a.y??9999)-(b.y??9999)));return r}
+function render(){const r=filt();CUR=r.filter(d=>d.c).map(d=>d.id);
+ $('chips').innerHTML=chips.map(c=>`<span class=chip data-x="${esc(c)}">${esc(c)} ×</span>`).join('')+(chips.length?'<div class=m>Stories with '+(chips.length>1?'all of these people':'this person')+', in time order. Sort changes this.</div>':'');
+ $('shown').textContent=`${r.length} of ${DATA.length} stories`;
+ $('rows').innerHTML=r.slice(0,lim).map(d=>`<div class="row${cur==d.id?' on':''}" data-id="${d.id}" data-c="${d.c?1:0}"><span class=y>${RK[d.id]&&+$('top').value?'#'+RK[d.id]:(d.y==null?'—':(d.e?'~':'')+d.y)}</span> <b>${esc(d.t)}</b>
+ <div class=meta>${d.k} · ${d.tr} tradition${d.tr==1?'':'s'} · ${d.p} page${d.p==1?'':'s'}${d.c?'':' · no card'}</div><div class=meta>${esc((d.cd&&d.cd[0]?d.cd[0]:d.s).slice(0,170))}</div></div>`).join('')||'<p class=m>No stories match.</p>';
+ $('more').style.display=r.length>lim?'':'none';drawViz(r)}
+function step(k){if(!CUR.length)return;let i=CUR.indexOf(cur);i=i<0?(k>0?0:CUR.length-1):Math.max(0,Math.min(CUR.length-1,i+k));openS(CUR[i]);const e=document.querySelector('.row.on');if(e)e.scrollIntoView({block:'nearest'})}
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=='ArrowRight'||e.key=='ArrowDown'){e.preventDefault();step(1)}if(e.key=='ArrowLeft'||e.key=='ArrowUp'){e.preventDefault();step(-1)}});
+function setView(v){VIEW=v;document.body.classList.toggle('viz',v!='list');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));render()}
+/*VIZ*/
+function setP(p,add){if(!add)chips=[];if(!chips.includes(p))chips.push(p);lim=100;render();hash()}
+let CARDS={};const cardsReady=(async()=>{try{const b=Uint8Array.from(atob(CARDZ),c=>c.charCodeAt(0));CARDS=JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}catch(x){console.error(x)}})();
+async function openS(id){cur=id;const d=BYID[id];document.querySelectorAll('.row').forEach(e=>e.classList.toggle('on',e.dataset.id==id));$('ph').style.display='none';await cardsReady;
+ $('det').style.display='block';$('det').innerHTML=`<h2>${esc(d.t)}</h2><div class=m>${esc(id)} · ${d.y==null?'undated':(d.e?'~':'')+d.y} · ${d.k}${RK[id]?' · popularity #'+RK[id]+' of misl-period stories':''}</div>
+ <div class=nav>${d.pv?`<button data-go="${d.pv}">◀ Before: ${esc(T(d.pv))}</button>`:''}${d.nx?`<button data-go="${d.nx}">Next: ${esc(T(d.nx))} ▶</button>`:''}<button data-step="-1">◀ prev in list</button><button data-step="1">next in list ▶</button></div>
+ <div class="cardbody">${CARDS[id]||`<p>${esc(d.s)}</p><p class=m>No card written for this story yet. Where: ${esc(d.w)}</p>`}</div>
+ <p class=m style="font-size:12px">Cards are machine-written from the cited pages and not yet checked by a person. Before/next/related links are suggestions from shared characters and dates, not verified continuations.</p>`;
+ $('rd').scrollTop=0;hash()}
+function hash(){history.replaceState(null,'','#'+(chips.length?'who='+encodeURIComponent(chips.join('|')):'')+(cur?'&s='+cur:''))}
+document.addEventListener('click',e=>{let t;
+ if(t=e.target.closest('[data-p]'))setP(t.dataset.p,e.shiftKey||e.target.closest('#plist')&&chips.length>0);
+ else if(t=e.target.closest('[data-x]')){chips=chips.filter(c=>c!=t.dataset.x);render();hash()}
+ else if(t=e.target.closest('[data-go]')){e.preventDefault();openS(t.dataset.go)}
+ else if(t=e.target.closest('[data-step]'))step(+t.dataset.step)
+ else if(t=e.target.closest('#tabs [data-v]'))setView(t.dataset.v)
+ else if(t=e.target.closest('[data-vs]'))openS(t.dataset.vs)
+ else if(t=e.target.closest('[data-vp]')){setP(t.dataset.vp,!e.target.closest('#det'));if(e.target.closest('#det')&&VIEW=='list')$('mid').scrollTop=0}
+ else if(t=e.target.closest('.row')){if(t.dataset.c=='1')openS(t.dataset.id)}});
+document.querySelectorAll('#left input,#left select').forEach(e=>e.addEventListener('input',()=>{if(e.id=='who'){plist();return}lim=100;render()}));
+$('more').onclick=()=>{lim+=200;render()};
+$('reset').onclick=()=>{location.hash='';location.reload()};
+const h=new URLSearchParams(location.hash.slice(1));if(h.get('who'))chips=decodeURIComponent(h.get('who')).split('|');
+plist();setView(h.get('v')||'list');if(h.get('s'))openS(h.get('s'));
+</script></body></html>

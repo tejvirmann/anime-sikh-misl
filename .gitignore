@@ -43,3 +43,6 @@ data/translation/*
 !story/characters.html
 !story/cards/*.html
 !story/explore.html
+!data/index/viz.js
+!data/index/d3.min.js
+!data/index/explore_template.html

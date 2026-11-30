@@ -22,6 +22,13 @@ for r in rows:
     if y is None and isinstance(ye.get(r['id']),dict) and ye[r['id']].get('y'): y=int(ye[r['id']]['y']); est=True
     out.append(dict(id=r['id'],t=r['title'],y=y,e=est,k=r['kind'],p=int(r['pages']),b=int(r['books']),tr=int(r['traditions']),v=int(r['violence_max'] or 0),
       th=[x for x in r['themes'].split(',') if x],vo=r['voice'],s=r['summary'],pe=ppl,w=r['where (book pages)'],c=r['id'] in cards,cd=cards.get(r['id'],[''])[:1],nx=LK['nx'].get(r['id']),pv=LK['pv'].get(r['id']),rl=LK['rl'].get(r['id'],[])))
+SIDES={}
+import collections as _c
+_v=_c.defaultdict(_c.Counter)
+for _f in glob.glob(R+'/story/cards/S-*.md'):
+    for _m in re.finditer(r'^- (.+?): .*?\(([a-z]+)\)\s*$',open(_f).read(),re.M):
+        _v[nm.get(_m.group(1).strip(),_m.group(1).strip())][_m.group(2)]+=1
+SIDES={k:c.most_common(1)[0][0] for k,c in _v.items()}
 blob=base64.b64encode(gzip.compress(json.dumps(CH,ensure_ascii=False).encode(),9)).decode()
-HTML=open(D+'/explore_template.html').read().replace('/*DATA*/[]',json.dumps(out,ensure_ascii=False)).replace('/*CARDCSS*/',cardfmt.CSS).replace('/*CARDS*/""','"'+blob+'"')
+HTML=open(D+'/explore_template.html').read().replace('/*DATA*/[]',json.dumps(out,ensure_ascii=False)).replace('/*CARDCSS*/',cardfmt.CSS).replace('/*SIDES*/{}',json.dumps(SIDES)).replace('/*D3*/',open(D+'/d3.min.js').read()).replace('/*VIZ*/',open(D+'/viz.js').read()).replace('/*CARDS*/""','"'+blob+'"')
 open(R+'/story/explore.html','w').write(HTML); print('stories',len(out),'with cards',len(cards),'dated',sum(o['y'] is not None for o in out),'(estimated',sum(o['e'] for o in out),')')

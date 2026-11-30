@@ -40,3 +40,4 @@ data/translation/*
 **/.venv/
 .DS_Store
 !european_involvement_sikh_misls.md
+!story/characters.html

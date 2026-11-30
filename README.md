@@ -55,6 +55,7 @@ Open **[story/browse.html](story/browse.html)** in a browser. It is a single sel
 | Asset | What it is | Use it for | Trust |
 |---|---|---|---|
 | [browse.html](story/browse.html) | Filterable list of every story found | Hunting for episodes | Machine-made, a search tool |
+| [characters.html](story/characters.html) | Click a character: every story they are in, in time order, and who they meet most | Learning the cast, finding where lives cross | Machine-made, a search tool |
 | [cards/](story/cards/) | **3,652 story cards** (`S-0001…`): TL;DR, time, place, characters, context, paragraph, where to read it (book, page, how to open), kid notes, visual hooks. `INDEX.csv` is the table. Ranked by how widely a story is told, so `S-0001` is the most-told | Reading a story; checking its source | Machine-written, **unchecked by a person**; 81% have a verified quote |
 | [ALL-STORIES.csv](story/ALL-STORIES.csv) | The same 3,655 stories as a spreadsheet | Sorting and counting | Same |
 | [CATALOG.md](story/CATALOG.md) | ~58 hand-picked stories (wacky, uniting, historic, ugly) with page citations | The shortlist to start from | Checked by hand against pages |

@@ -15,6 +15,7 @@
 !docs/
 !docs/SEARCH.md
 !docs/SOURCES.md
+!docs/EXTRACTION-PLAN.md
 !data/
 data/*
 !data/index/

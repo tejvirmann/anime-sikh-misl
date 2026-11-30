@@ -115,3 +115,9 @@ Closed with known limits: 3 of the 4 unreliable auto-TOCs (Nayyar, Prinsep, Seet
 - `python3 data/index/search.py "bota singh" -n 10 [--src bhangu]` — SQLite FTS5 over all book pages, 4 video chunks and 8 web pages (7,070 docs; AND/OR/phrase supported). Returns source, PDF page / timestamp, snippet.
 - `data/index/maps/<source>.md` — per source: name → pages list (from the 92-entity glossary) and year (1700–1849) → pages list. 28 files.
 - Caveats: pages are PDF pages (printed numbers differ); Punjabi books are searchable only by Gurmukhi/titles; entity map misses names not in the glossary. This pulls Phase 6's core forward; Phase 6 still needs the 20-question test and `cite()`.
+
+## ✅ Phase 5 + 6 first pass (29 Nov 2026) — token-light, script-driven
+- **Phase 6:** `data/index/cite.py` (`search()`, `cite()` → "Source, pdf p.N / hh:mm:ss"). 20-question test: 20/20 return hits. **Caveat:** this proves a hit exists, not that the top hit is the right one; top-hit relevance not hand-checked. Embeddings not added (no evidence they are needed yet).
+- **Phase 5:** `data/index/events.csv` — 50 events 1708–1849, built by script from keyword queries (`events_seed.tsv` in scratchpad; dates and event wording from general knowledge, citations from search). Label rule: **documented** = ≥2 non-traditional books hit (44); **traditional** = hits only from Bhangu/Gian Singh/videos/martyr books (4); **unsupported** = no hit (2).
+- **Not yet verified:** the label means "keywords co-occur in ≥2 books", NOT "a human/Claude read the passage and it confirms the event". Treat as a lead list. "Disputed" label not assigned yet. Weak rows to fix: Tara Singh Wan 1726, Gujrat 1849 (no hits; likely spelling variants), Kup 1762, Chappar Chiri, 1733 nawabship, Abdali Diwali 1762.
+- Video-vs-book flagging: events found only in videos get "traditional/unsupported".

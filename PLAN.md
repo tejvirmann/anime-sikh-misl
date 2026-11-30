@@ -113,7 +113,7 @@ Brings the 7 books Phase 3 could not read into the same page-level format.
 Full design: [docs/EXTRACTION-PLAN.md](docs/EXTRACTION-PLAN.md). Output is **story cards**, one per story, each with TL;DR, characters, time, context, a paragraph and the exact book and page. Scope: the misl period, 1708 to the 1820s.
 - [x] **Stage 1. Read every page.** Sonnet, slim schema, 6,710 pages → 20,085 story mentions. Cost $37.45. Stored in `data/extract/pages/` (one JSON per page; git-ignored).
 - [x] **Stage 2. Group and count.** Code grouped 15,695 story mentions; a Sonnet step merged fragments into 3,655 stories with counts of pages, books and independent traditions (`story/ALL-STORIES.csv`). Cost $4.59.
-- [x] **Stage 3. Write the cards.** 3,652 of 3,655 stories have a card in `story/cards/` (index: `story/cards/INDEX.csv`); filter page: `story/browse.html`. Cost about $42 (first 300 about $8.80, the rest about $33).
+- [x] **Stage 3. Write the cards.** 3,652 of 3,655 stories have a card in `story/cards/` (index: `story/cards/INDEX.csv`); filter page: `story/explore.html`. Cost about $42 (first 300 about $8.80, the rest about $33).
 - [~] **Stage 4. Check.** Code checks quotes and page numbers; a human reads a sample of cards against the pages.
 
 ### Phase 6.6 — Outsider and European stories (added by owner)

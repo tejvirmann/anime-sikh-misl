@@ -28,6 +28,9 @@ Citations use the abbreviations in [docs/SOURCES.md](../docs/SOURCES.md), with P
 | A8 | **The king with one eye** | Ranjit Singh, age six, catches smallpox in Jammu, is blind for days, and loses the sight of his left eye. He grew up famously unprepossessing and became a great horseman. | Young Ranjit Singh, Maha Singh | ✅ HRG5 p.21; HRG4 p.324; Narang p.292 | 🟢 |
 | A9 | **"A woman has no caste"** | After Sikhs free women captives from both sides, Gian Singh argues from Manu, the Puranas and the Mahabharata that a woman takes the caste of the house she enters, so the returned women must be accepted back. | Gian Singh, the Khalsa | ✅ SK2 p.63 (§86) | 🟡 (a good "moral argument" scene) |
 | A10 | **Ranjit Singh and the Governor-General** (1831) | A lavish exchange of gifts, a tour of the Maharaja's gardens, the women of the English party meeting the queens, a Holi festival. A lighter court story: Gian Singh lists the gifts from the King of England and from France. | Ranjit Singh, Lord William Bentinck | ◻ RK1 §176–177, §184, §186, §198–203 (pp.112–127, check pages) | 🟢 |
+| A11 | **Goats, an elephant and a head** (1746) | Sikhs take some sheep and goats; the local governor Jaspat Rai orders them returned; they refuse, and one Sikh climbs onto Jaspat Rai's elephant and cuts off his head. His brother, the minister Lakhpat Rai, vows to wipe the Sikhs out, which leads to the Chhota Ghallughara. A small joke grows into a catastrophe. | Jaspat Rai, Lakhpat Rai, Yahiya Khan | ✅ Narang p.239; Shaheeds1 p.73; RK2 p.149; Vid1 00:04:48 | 🟡 |
+| A12 | **Mir Mannu's last ride** (1753) | The governor who hunted the Sikhs dies when his horse bolts and drags him (the video says so; the books' details need checking). | Mir Mannu | ✅ Vid1 00:08:04; ◻ books: SK2 §76 | 🟡 |
+| A13 | **Sikhs and the Rohilla who blinded an emperor** (1787–88) | The Sikhs ally with the Rohilla warlord Zabita Khan's family, then raid the territory of Ghulam Qadir, who had seized Delhi and blinded Shah Alam II. | Ghulam Qadir, Sikh chiefs | ◻ HRG3 pp.249–259 (read before use) | 🔴 |
 
 ## B. The bad and the ugly (Sikh against Sikh, collaborators, cruelty)
 
@@ -95,3 +98,74 @@ Citations use the abbreviations in [docs/SOURCES.md](../docs/SOURCES.md), with P
 - Find sources on women beyond Sada Kaur and Moran; Mai Bhago has no hits.
 - Almost nothing yet on the *common people* (farmers, Muslim and Hindu neighbours); the Persian sources are the place to look.
 - Anglo-Sikh war Punjabi book is not yet OCRed.
+
+---
+
+## How common is each story? (coverage rating)
+
+Method: for each story I ran a keyword search over the whole database (27 books, 4 videos, 1 web site; 7,672 pages and chunks) and counted **how many different books** mention it. This is a *ceiling*: a keyword hit means the topic is mentioned, not that the story is told in full. The two Gian Singh pairs and Bhangu share a tradition, so a story told only by them is less independent than the number suggests. Videos and web are listed separately and are not counted in the stars.
+
+★★★★★ 12+ books (told almost everywhere) · ★★★★ 8–11 · ★★★ 5–7 · ★★ 3–4 · ★ 1–2 (rare). Use this two ways: **common stories are safe, well-sourced spines**; **rare stories are the hidden gems**, but need extra checking.
+
+| ID | Story | Rating | Books | Video | Web | Hits |
+|---|---|---|---|---|---|---|
+| A1 | The dream that stopped an invasion | ★★ | 3 | 0 | 0 | 6 |
+| A2 | A war for a horse | ★ | 2 | 0 | 0 | 8 |
+| A3 | Bota Singh's toll booth | ★★★★ | 8 | 0 | 0 | 28 |
+| A4 | Sikhs rob Nadir Shah | ★★★★★ | 15 | 0 | 0 | 44 |
+| A5 | Sikhs sit on the throne in Delhi | ★★★★★ | 12 | 0 | 1 | 124 |
+| A6 | The tiger and the Nalwa | ★★ | 4 | 0 | 0 | 7 |
+| A7 | Coins with a dancer's name | ★★ | 3 | 0 | 0 | 18 |
+| A8 | The king with one eye | ★★★ | 7 | 0 | 0 | 15 |
+| A9 | "A woman has no caste" | ★★★ | 7 | 0 | 0 | 10 |
+| A10 | Ranjit Singh and the Governor-General | ★★★★ | 8 | 0 | 0 | 51 |
+| A11 | Goats, an elephant and a head (1746) | ★★★★ | 10 | 1 | 0 | 15 |
+| A12 | Mir Mannu dragged by his horse (1753) | ★★★★ | 10 | 1 | 0 | 42 |
+| A13 | Sikhs and the Rohilla Ghulam Qadir (1787) | ★★★ | 5 | 0 | 0 | 73 |
+| B1 | Banda is cut off: Tatt Khalsa vs Bandai | ★★★ | 6 | 1 | 0 | 19 |
+| B2 | Betrayal inside the Panth | ★★★ | 7 | 0 | 0 | 16 |
+| B3 | The two Jassa Singhs fight | ★★★★★ | 14 | 0 | 0 | 61 |
+| B4 | Misls at each other's throats | ★★ | 3 | 1 | 0 | 10 |
+| B5 | Sada Kaur: kingmaker, then prisoner | ★★★★ | 9 | 0 | 0 | 33 |
+| B6 | Sikh chiefs jailed and absorbed | ★★★ | 6 | 0 | 1 | 69 |
+| B7 | Succession bloodbath | ★★★★ | 9 | 0 | 0 | 24 |
+| B8 | The betrayal at Sobraon | ★★★ | 7 | 0 | 0 | 19 |
+| B9 | Rani Jindan and the boy king | ★★★ | 5 | 0 | 0 | 11 |
+| B10 | Mir Mannu and the women | ★★★★★ | 12 | 2 | 0 | 93 |
+| B11 | Bounties and hiding | ★★★★★ | 20 | 0 | 0 | 62 |
+| C1 | Pir Budhu Shah's 500 | ★★★ | 7 | 0 | 0 | 17 |
+| C2 | Mani Singh makes peace in the Panth | ★★ | 4 | 1 | 0 | 8 |
+| C3 | The Khalsa Parliament: Sarbat Khalsa and gurmata | ★★★★★ | 18 | 0 | 1 | 116 |
+| C4 | Nawab Kapur Singh refuses a title, then accepts | ★★★★★ | 15 | 1 | 1 | 111 |
+| C5 | Dal Khalsa and the five jathas | ★★★★★ | 16 | 2 | 1 | 260 |
+| C6 | The rescue of 2,200 women | ★★★ | 5 | 0 | 1 | 10 |
+| C7 | Kaura Mal, the Sikh in a Mughal court | ★★★★ | 11 | 0 | 0 | 72 |
+| C8 | Sikhs help others | ★★★★★ | 16 | 0 | 0 | 69 |
+| C9 | Lahore invites Ranjit Singh | ★★★ | 7 | 0 | 0 | 35 |
+| C10 | Exchanging turbans | ★★★ | 6 | 1 | 0 | 13 |
+| C11 | One eye for all religions | ★ | 1 | 0 | 0 | 5 |
+| C12 | Akali Phula Singh at Naushera | ★★★ | 5 | 0 | 0 | 11 |
+| D1 | Banda Singh Bahadur's rising | ★★★★★ | 13 | 0 | 1 | 68 |
+| D2 | Lohgarh and the long retreat | ★★★★★ | 16 | 1 | 1 | 139 |
+| D3 | Banda's end | ★★★★★ | 13 | 0 | 1 | 58 |
+| D4 | The martyrs of the lean years | ★★★★★ | 20 | 1 | 1 | 323 |
+| D5 | Abdali's ten raids | ★★★★★ | 21 | 2 | 1 | 353 |
+| D6 | The Great Massacre: Vadda Ghallughara | ★★★★ | 8 | 0 | 1 | 51 |
+| D7 | Harmandir Sahib blown up, and Diwali 1762 | ★★★★★ | 12 | 0 | 1 | 37 |
+| D8 | Sirhind avenged | ★★★★ | 10 | 0 | 1 | 62 |
+| D9 | Lahore and the first Sikh coins | ★★★ | 7 | 0 | 1 | 18 |
+| D10 | The misls in their heyday | ★★★ | 5 | 0 | 1 | 26 |
+| D11 | Ranjit Singh's boyhood and rise | ★★★ | 7 | 0 | 0 | 23 |
+| D12 | The Treaty of Amritsar | ★★★★★ | 12 | 1 | 0 | 92 |
+| D13 | The Koh-i-Noor | ★★★★ | 9 | 0 | 0 | 40 |
+| D14 | Hari Singh Nalwa and the Afghan frontier | ★★★★ | 10 | 1 | 0 | 174 |
+| D15 | Europeans in the Sikh army | ★★★★★ | 12 | 0 | 0 | 130 |
+| D16 | The fall | ★★★★★ | 14 | 1 | 0 | 81 |
+
+**Rare (1–2 books), the hidden gems or one-source claims:** A2 A war for a horse, C11 One eye for all religions.
+
+**Most widely told:** D5 Abdali's ten raids (21), B11 Bounties and hiding (20), D4 The martyrs of the lean years (20), C3 The Khalsa Parliament: Sarbat Khalsa and gurmata (18), C5 Dal Khalsa and the five jathas (16), C8 Sikhs help others (16), D2 Lohgarh and the long retreat (16), A4 Sikhs rob Nadir Shah (15).
+
+**Caveats on the ratings:** A1 (the dream) and A9 (a woman has no caste) match broader keywords than the exact stories; the exact telling is in Gian Singh only (RK1 p.58, SK2 p.63, SK2 p.97 footnote), so treat both as *one-source* stories. A2 (Laili) and C11 (one eye for all religions) are genuinely rare. Search keywords can also miss a story told with different spellings, so a low star count means "not found by these keywords", not "absent".
+
+**Videos:** the four lecture videos are short exam-style political summaries (about 11,000 words in total). They contributed A11 and A12 and some dates, and nothing else. They are leads only.

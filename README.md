@@ -37,6 +37,8 @@ A character-driven anime in the spirit of *Avatar: The Last Airbender* and *King
 | 📚 **Books** | [history/sources.md](history/sources.md) | The 28 books we're using, plus maybes |
 | 📖 **Stories** | [story/stories.md](story/stories.md) | Episode seeds, themes, characters, with source pointers |
 | 🎨 **Art** | [art/art.md](art/art.md) | Reference sources, image store, metadata, style notes |
+| 📖 **Stories, timeline, characters** | [story/CATALOG.md](story/CATALOG.md) | Every story and account with a TL;DR and page citations, plus [timeline](story/TIMELINE.md) and [characters](story/CHARACTERS.md) |
+| 📚 **Sources and how to cite** | [docs/SOURCES.md](docs/SOURCES.md) | Every source, its trust level, and the citation format (`SK2 p.29`) |
 | 🔎 **Search & database** | [docs/SEARCH.md](docs/SEARCH.md) | How the search works, the database, how to query it, the diagram, and every source in it |
 | ✅ **Status** | [history/status.md](history/status.md) | What is done, what was skipped and why, known limits |
 

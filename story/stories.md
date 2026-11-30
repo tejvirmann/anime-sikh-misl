@@ -1,5 +1,7 @@
 # 📖 Stories
 
+**Start with:** [CATALOG.md](CATALOG.md) (all stories and accounts, with TL;DRs and page citations) · [TIMELINE.md](TIMELINE.md) (order of events, Banda to 1801) · [CHARACTERS.md](CHARACTERS.md) · [../docs/SOURCES.md](../docs/SOURCES.md) (sources and how to cite).
+
 Story ideas for the anime, each tied to where it can be checked. **Everything here is an idea, not a verified fact.** The first list of seeds came from general memory in an early planning chat; the source pointers show where to confirm or correct each one. A pointer to a section title means the section exists, not that I have read it yet.
 
 ## Ground rules

@@ -11,9 +11,10 @@
 !art/
 !art/art.md
 !story/
-!story/stories.md
+!story/*.md
 !docs/
 !docs/SEARCH.md
+!docs/SOURCES.md
 !data/
 data/*
 !data/index/

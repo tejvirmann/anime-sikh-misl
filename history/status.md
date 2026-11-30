@@ -93,3 +93,6 @@ Scope chosen by owner: translate only the sections behind the story seeds, not e
 - **Phase 3 done:** Punjabi OCR finished for *Shamsher Khalsa* and *Raj Khalsa* (Anglo-Sikh Wars deliberately skipped). Video names reviewed by owner; the owner's `sikh_misl_period_naming_corrections.md` applied to the glossary (Mahan→Maha Singh, Padi states→Phulkian states; Singhpuria kept as-is, Abdali/Durrani both valid) and the transcripts re-chunked.
 - **Phase 4:** 18 of 25 indexed books now carry `CONTENTS.md` (the book's own printed Contents pages, verbatim) linked from their TOC — this covers the books whose chapter detection failed (Khushwant Vol. 2, Teja Singh, Persian Sources, Bhangu, Heath, Martyrs I). Punjabi books use translated section titles. Still without a printed Contents page: Brief History of Misls, Cunningham, Jassa Singh, Khalsa Generals, Martyrs II.
 - Remaining before Phase 5: chapter summaries beyond Gupta Vol. 4 (optional, can be done inside Phase 5 as events are extracted).
+
+## ✅ Phase 4 closed (29 Nov 2026)
+Closed with known limits: 3 of the 4 unreliable auto-TOCs (Nayyar, Prinsep, Seetal) now point to the printed `CONTENTS.md` as authoritative; Jassa Singh Ahluwalia keeps its 7 detected chapters (no printed contents). Chapter summaries only for Gupta Vol. 4 — skipped for the rest to save effort; Phase 5 cites by page, so not blocking.

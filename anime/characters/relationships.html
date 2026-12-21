@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who connects to whom</title>
+<style>
+:root{--bg:#faf8f4;--fg:#1d1b18;--mut:#6b655c;--card:#fff;--line:#d9d3c8;--banda:#b5532f;--kak:#2f6f8f;--nar:#5a7d2c;--out:#8a5aa8}
+@media (prefers-color-scheme:dark){:root{--bg:#171512;--fg:#eee8dc;--mut:#a39b8c;--card:#211e1a;--line:#3a352d;--banda:#e07a52;--kak:#5eb0d4;--nar:#93bf5a;--out:#c392e0}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;padding:16px}
+h1{font-size:22px;margin:0 0 4px}p.sub{color:var(--mut);margin:0 0 14px;max-width:70ch}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+svg text{font:12px system-ui,sans-serif;fill:var(--fg)}
+.ax{stroke:var(--line)}.yr{fill:var(--mut)!important;font-size:11px}
+.leg{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0;font-size:13px}
+.leg span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
+#tip{min-height:3em;margin:10px 0;padding:8px 12px;border-left:3px solid var(--banda);background:var(--card);font-size:14px}
+.edge{cursor:pointer;fill:none;stroke-width:2;opacity:.75}.edge:hover,.edge.on{opacity:1;stroke-width:4}
+.bar{rx:4}
+table{border-collapse:collapse;width:100%;font-size:13px;background:var(--card)}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:14px 0}
+</style></head><body>
+<h1>Who connects to whom</h1>
+<p class="sub">Lifelines for 1644–1839. Bars show lifespans (dashed end = approximate from general knowledge, not from the cards). Click or hover a coloured line to read the tie and its source.</p>
+<div class="leg">
+<span style="--c:#b5532f">teacher / guardian</span><span style="--c:#2f6f8f">fought alongside</span><span style="--c:#5a7d2c">family</span><span style="--c:#c9a227">rivals</span><span style="--c:#8a5aa8">outsider sees</span></div>
+<div class="wrap"><svg id="g" width="1180" height="620" role="img" aria-label="Lifeline diagram"></svg></div>
+<div id="tip">Click a line.</div>
+
+<div class="box"><b>The elder question: who is the "wizard"?</b><br>
+No card names one "most learned, most protected" man for the whole period, so this is a reading, not a fact. Rank by period:
+<ul>
+<li><b>1708–1738 Bhai Mani Singh</b>: scholar, scribe of Granth copies, head priest at the Harmandir; "most Sikhs looked upon him for guidance" (Sawan Singh, <i>Sikh Martyrs</i> p.51).</li>
+<li><b>1738–1757 Baba Deep Singh</b>: scholar and copyist at Damdama Sahib; the elder who leads the 1757 march (S-0511).</li>
+<li><b>1748–1783 Jassa Singh Ahluwalia</b>: not a scholar, but the one voice everyone obeyed; died on the road to Diwali at Amritsar (S-0191).</li>
+<li><b>Baba Ala Singh of Patiala</b> is the old chief, but he was fined as a tankhaiya in 1765 (S-1728); not a sage.</li>
+</ul>
+After 1757 the "wizard" slot is empty in the cards. Mani Singh and Deep Singh fit the role, and both die as martyrs, which is itself a story beat. Mata Sundari is the unseen elder of the Banda era.</div>
+
+<div class="box"><b>Check before you rely on it</b><ul>
+<li>Mani Singh's birth: one book says 1644 and also "same age as Gobind Rai" (born 1666). Those conflict.</li>
+<li>Deep Singh joining Banda: Gian Singh only (<i>Raj Khalsa</i> pt 1 p.35).</li>
+<li>Ranjit's descent from Budha Singh: Seetal p.12 names Budha Singh's son Naudh Singh as Ranjit's ancestor. The Charat/Maha steps are common knowledge, not checked here.</li>
+<li>Dates marked ~ come from general knowledge.</li></ul></div>
+
+<script>
+const P=[ // name,start,end,approxEnd,row,color
+["Guru Gobind Singh",1666,1708,0,0,"b"],["Mani Singh",1644,1738,0,1,"b"],["Mata Sundari",1667,1747,1,2,"b"],
+["Banda Singh Bahadur",1670,1716,0,3,"b"],["Budha Singh Sukerchakia",1670,1718,0,4,"b"],["Deep Singh",1682,1757,0,5,"b"],
+["Kapur Singh",1697,1753,1,6,"k"],["Ala Singh (Patiala)",1691,1765,1,7,"k"],["Jassa Singh Ahluwalia",1718,1783,0,8,"k"],
+["Jassa Singh Ramgarhia",1723,1803,1,9,"k"],["Jai Singh Kanhaiya",1712,1793,1,10,"k"],["Charat Singh",1721,1774,1,11,"n"],
+["Maha Singh",1760,1792,1,12,"n"],["Sada Kaur",1762,1832,1,13,"n"],["Ranjit Singh",1780,1839,0,14,"n"],
+["Tahmas Miskin (Mughal side)",1739,1765,1,15,"o"],["George Forster / Browne",1782,1788,0,16,"o"],["George Thomas",1790,1801,0,17,"o"]];
+const C={b:"var(--banda)",k:"var(--kak)",n:"var(--nar)",o:"var(--out)"};
+const E=[ // from,to,year,type,color,text
+[0,3,1708,"t","#b5532f","Guru Gobind Singh sends Banda north with a flag, drum and letters (Lesson 1; ◻ some details single-source)."],
+[0,1,1690,"t","#b5532f","Mani Singh: companion, then baptised by the Guru; copied Granth scripts (Sawan Singh, Sikh Martyrs p.51). Age claim conflicts, see note."],
+[0,2,1700,"f","#5a7d2c","Mata Sundari is the Guru's widow; she and Mani Singh correspond (Khushwant Singh, vol 1 p.339)."],
+[1,2,1715,"t","#b5532f","Mani Singh writes to Mata Sundari in Delhi (Khushwant Singh vol 1 p.339) and settles the Banda vs Tat Khalsa quarrel at Amritsar, 1716/1721 (S-1815, S-0124)."],
+[3,5,1710,"w","#2f6f8f","Deep Singh and a Budha Singh join Banda 'and show great valour' (Gian Singh, Raj Khalsa pt1 p.35; one source)."],
+[3,4,1710,"w","#2f6f8f","Budha Singh fought with Guru Gobind Singh and Banda; ancestor of Ranjit (Seetal, p.12)."],
+[4,14,1718,"f","#5a7d2c","Budha Singh to Naudh Singh to Charat Singh to Maha Singh to Ranjit. First step from Seetal; later steps not checked here."],
+[2,6,1728,"t","#b5532f","Kapur Singh visits Mata Sundari in Delhi (Lesson 3 Ch6; S-0503)."],
+[2,8,1728,"t","#b5532f","Jassa Singh spends years in Mata Sundari's household as a boy (Lesson 3; S-0503)."],
+[6,8,1728,"t","#b5532f","Kapur Singh adopts and trains Jassa Singh; hands him the mace 1753 (S-0503; mace single source)."],
+[5,7,1732,"w","#2f6f8f","Deep Singh's Taruna Dal relieves Ala Singh at Barnala (S-1915)."],
+[8,9,1778,"r","#c9a227","Ahluwalia and Kanhaiya drive Ramgarhia out in 1778 (S-0092); he had stood with the Dal Khalsa for 30 years."],
+[8,10,1758,"w","#2f6f8f","Jassa Singh Ahluwalia and Jai Singh Kanhaiya fight and rule together before the quarrel with Ramgarhia."],
+[11,12,1774,"f","#5a7d2c","Charat Singh is Maha Singh's father (Lesson 3 Ch3)."],
+[12,14,1780,"f","#5a7d2c","Maha Singh is Ranjit's father; the cards say he handed command to the boy in one fever battle (tradition)."],
+[12,10,1784,"r","#c9a227","Diwali 1784 insult; Maha Singh crushes the Kanhaiyas and kills Jai Singh's son (S-1114, S-0093)."],
+[13,14,1786,"f","#5a7d2c","Sada Kaur is Ranjit's mother-in-law; she arranges the betrothal (S-0023). Her husband's death: books disagree."],
+[13,9,1795,"r","#c9a227","Sada Kaur sieges Ramgarhia at Miani; a flood ends it (S-0691)."],
+[15,8,1760,"o","#8a5aa8","Tahmas Miskin is captured by Sikhs in 1760 and is moved to tears by a Sikh's prayer (S-3480)."],
+[16,9,1783,"o","#8a5aa8","Forster watches two Sikh horsemen collect tribute (S-0127); Browne corresponds with Ramgarhia and Baghel Singh."],
+[17,13,1799,"o","#8a5aa8","Bibi Sahib Kaur (Patiala) vs George Thomas at Jind, 1798-99 (S-0865, S-0933; not on this chart)."]
+];
+const g=document.getElementById('g'),ns="http://www.w3.org/2000/svg",X0=1640,X1=1845,L=190,W=980,rowH=32,T=34;
+const x=y=>L+(y-X0)/(X1-X0)*W,y=r=>T+r*rowH+10;
+function el(n,a,p){const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);(p||g).appendChild(e);return e}
+for(let yr=1650;yr<=1840;yr+=10){el('line',{x1:x(yr),x2:x(yr),y1:T-6,y2:600,class:'ax','stroke-dasharray':yr%50?'2 4':'0'});if(yr%20==0||yr%50==0){const t=el('text',{x:x(yr),y:T-12,'text-anchor':'middle',class:'yr'});t.textContent=yr}}
+P.forEach((p,i)=>{
+ el('rect',{x:x(p[1]),y:y(p[4])-8,width:x(p[2])-x(p[1]),height:16,fill:C[p[5]],class:'bar',opacity:.9});
+ if(p[3])el('rect',{x:x(p[2])-14,y:y(p[4])-8,width:14,height:16,fill:'var(--bg)',opacity:.4});
+ const t=el('text',{x:L-8,y:y(p[4])+4,'text-anchor':'end'});t.textContent=p[0]+(p[3]?' (~)':'');});
+const tip=document.getElementById('tip');
+E.forEach(e=>{
+ const a=P[e[0]],b=P[e[1]],mx=x(Math.max(e[2],a[1],b[1]));
+ const d=`M${mx},${y(a[4])} C${mx+30},${(y(a[4])+y(b[4]))/2} ${mx+30},${(y(a[4])+y(b[4]))/2} ${mx},${y(b[4])}`;
+ const p=el('path',{d,stroke:e[4],class:'edge',tabindex:0});
+ const show=()=>{document.querySelectorAll('.edge.on').forEach(n=>n.classList.remove('on'));p.classList.add('on');tip.innerHTML='<b>'+a[0]+' &harr; '+b[0]+'</b> ('+e[2]+')<br>'+e[5]};
+ p.addEventListener('click',show);p.addEventListener('mouseenter',show);p.addEventListener('focus',show);});
+</script>
+</body></html>

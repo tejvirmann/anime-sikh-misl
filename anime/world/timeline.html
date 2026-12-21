@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misl Timeline</title>
+<style>
+:root{--bg:#faf8f4;--fg:#1d1b18;--mut:#6b655c;--card:#fff;--line:#d9d3c8;--acc:#b5532f}
+@media (prefers-color-scheme:dark){:root{--bg:#171512;--fg:#eee8dc;--mut:#a39b8c;--card:#211e1a;--line:#3a352d;--acc:#e07a52}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;padding:14px}
+h1{font-size:22px;margin:0 0 2px}h2{font-size:16px;margin:22px 0 6px}p.sub{color:var(--mut);margin:0 0 10px;max-width:75ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:3px 10px;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--c,var(--acc));color:#fff;border-color:transparent}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+svg text{font:11px system-ui,sans-serif;fill:var(--fg)}svg .mut{fill:var(--mut)}
+.ev{cursor:pointer}.ev:hover circle,.ev.on circle{stroke:var(--fg);stroke-width:2.5}
+#detail{position:sticky;bottom:0;margin-top:10px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;min-height:4.2em;z-index:2}
+#detail b{font-size:15px}.tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:8px;background:var(--line);margin-left:4px}
+.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.box ul{margin:4px 0 0;padding-left:18px}.good{color:#2f7a3f}.bad{color:#b0392e}.out{color:#8a5aa8}
+input[type=range]{width:min(100%,640px)}input[type=search]{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);width:min(100%,320px)}
+table{border-collapse:collapse;width:100%;font-size:13px;background:var(--card)}td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+tr.row{cursor:pointer}tr.row:hover{background:var(--line)}
+.scroll{max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px}
+.scroll th{position:sticky;top:0;background:var(--card);z-index:1}
+td.k{border-left:6px solid var(--c);white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
+</style></head><body>
+<h1>Misl timeline: events, people, beefs, shaheeds</h1>
+<p class="sub">1700–1805 from the story cards and audio lessons. Click any dot or line for the story and card IDs. Drag the year slider to see who is alive and what is happening. ⚠ means the books disagree on the date. Dotted line ends are approximate or from general knowledge, not the cards.</p>
+
+<h2>Pick a year</h2>
+<div><input id="yr" type="range" min="1700" max="1805" value="1783"> <b id="yrv">1783</b></div>
+<div class="panel" id="year-panel"></div>
+
+<h2>Events (filter by type)</h2>
+<div class="chips" id="chips"></div>
+<div class="wrap"><svg id="tl" height="470"></svg></div>
+
+<h2>People: lifespans (good, opposing, outsiders)</h2>
+<div class="wrap"><svg id="pp" height="610"></svg></div>
+
+<h2>Full list: events and people, in order</h2>
+<div class="chips" id="lchips"></div>
+<input type="search" id="q" placeholder="search (e.g. Ghallughara, Kasur, S-0075, Deep Singh)">
+<div class="scroll"><table id="tbl"></table></div>
+
+<div id="detail">Click an event or person.</div>
+
+<script>
+const CATS={B:["Banda era","#b5532f"],P:["Persecution & shaheeds","#8f2d2d"],A:["Afghan / Mughal war","#2f6f8f"],M:["Misl beef","#c9a227"],S:["Sikh institutions","#4a6fa5"],T:["Golden Temple","#c78a16"],W:["Women saved","#b04a8f"],E:["Outsiders / British","#8a5aa8"],R:["Ranjit foreshadow","#2f7a3f"],K:["Kids & culture","#6a6a6a"]};
+// [year, label, cat, text, sources, tags]  tags: "?"=dates disagree, "F"=flashback candidate, "L1/L2/L3"=in that audio lesson
+const E=[
+[1704.9,"Chamkaur & the Sahibzadas","P","Guru Gobind Singh loses his two elder sons (Ajit 17, Jujhar 15) at Chamkaur; the two younger (Zorawar 9, Fateh 7) are bricked up alive at Sirhind. Gangu Brahman betrayed them; Mata Gujri dies soon after.","S-0393 S-0024 S-0857 S-3430","F"],
+[1708.8,"Guru Gobind Singh stabbed at Nanded; Banda sent north","B","The Guru dies of a stab wound in 1708. Banda had been sent north with a flag, drum and letters. Books disagree on who the attacker was.","S-0057","F L1"],
+[1709.9,"Banda raids Kaithal & Ghuram","B","Banda seizes a Mughal treasure, beats the local governor and wrecks the towns of Ghuram and Thaska.","S-0044","F"],
+[1710.4,"Chappar Chiri: Sirhind falls","B","Wazir Khan of Sirhind is killed and the city taken. Mata Sundari is said to have sent word asking Banda to stop. Banda spares Malerkotla for a ransom. Mughals fear he is a sorcerer.","S-0137 S-0560 S-1932 S-0340","F L1"],
+[1714.8,"Tat Khalsa break from Banda","B","About 15,000 Sikhs leave Banda after Mata Sundari's hukamnama naming four faults. Sikhs split into Tat Khalsa and Bandai.","S-0922 S-0890 S-1281","F"],
+[1715.9,"Gurdas Nangal falls; Banda caged","B","Starved out after a long siege, Banda and his Sikhs are captured and marched to Delhi.","S-0042 S-0067","F L1"],
+[1716.2,"Delhi executions begin","P","About a hundred Sikhs a day beheaded for about a week from 5 March.","S-0115 S-0175","F L1"],
+[1716.5,"Banda executed; his son Ajai Singh killed first","P","Banda refuses to give up his faith. Dates differ: 19 June, 9 June, or earlier. Mata Sundari bribes guards to save Kahan Singh.","S-0025 S-0948","F L1 ?"],
+[1716.8,"Mani Singh settles the Amritsar claim by lots","M","Two factions both want Amritsar after Banda's death; Mani Singh has them cast lots.","S-1815","F L1"],
+[1721.8,"Diwali standoff: Tat Khalsa vs Bandai","M","Two slips floated in the tank; the Khalsa slip rises first. The Bandeis are driven out of the Akal Takht. Mata Sundari sends Mani Singh to restore order.","S-0124 S-2295 S-0652 S-1473","F L1 ?"],
+[1721.9,"Ajit Singh (Mata Sundari's adopted son) killed under an elephant","P","Accused of killing a Muslim dervish, put to death in Delhi. His infant son Hathi Singh is taken to Mathura.","S-3455 S-2100 S-3391","?"],
+[1728.5,"Kapur Singh adopts the boy Jassa Singh","K","Kapur Singh finds a 10-year-old orphan in Mata Sundari's Delhi household and takes him to the Dal.","S-0503 S-1654","L3"],
+[1732.5,"Taruna Dal relieves Ala Singh at Barnala","A","Deep Singh's band defeats the armies surrounding Ala Singh.","S-1915","?"],
+[1733.5,"Nawab title offered to the Khalsa","S","Sikhs refuse, then Kapur Singh accepts the robe after it is purified. Dates range 1733–1736.","S-0346 S-0338 S-0519","L3 ?"],
+[1738.8,"Mani Singh arrested and cut apart at Lahore","P","The elderly keeper of the Harmandir can't pay the Diwali fee; refuses to renounce his faith. One work gives 1734.","S-0123 S-0660","L1 ?"],
+[1739.5,"Bota Singh's toll booth","P","Two Sikhs set a toll post on the Lahore road and send a cheeky letter; they die fighting.","S-0083","L1 ?"],
+[1740.5,"Massa Ranghar killed in the Golden Temple","P","He drank and watched dancers inside the Harmandir; Mehtab Singh and Sukha Singh ride in disguised as revenue-payers.","S-0016 S-0125 S-1807","L1 ?"],
+[1740.6,"Natha hides the baby","K","A village headman refuses Mughal troops hunting Mehtab Singh's infant son.","S-0449 S-0996","L3"],
+[1738.0,"Haqiqat Rai executed","P","A teenage boy executed for refusing conversion. Dates: 1734 (Gupta), 1738 (card estimate), 1742 (Narang), Basant Panchami Bk 1803.","S-0368 S-3463 S-1529","L2 ?"],
+[1745.5,"Taru Singh scalped","P","A farmer who fed Sikhs hiding in the jungle refuses to cut his hair. Dates 1743 or 1745. Tradition: a curse follows.","S-0075","L1 ?"],
+[1745.6,"Subeg & Shahbaz Singh on the wheel; Mehtab Singh killed on the wheels","P","Father and young son put to death for refusing to give up their faith; Mehtab Singh is also executed on the wheels.","S-0133 S-2514",""],
+[1746.2,"Chhota Ghallughara (small holocaust)","P","After Jaspat Rai is killed, Lakhpat Rai hunts the Sikhs through marsh and hills; about 3,000 beheaded at Lahore on 10 March.","S-0017 S-0109 S-0859 S-1074","L1"],
+[1747.2,"Lakhpat Rai falls; Sikhs retake Amritsar","A","Yahiya Khan is ousted by his brother; Lakhpat Rai jailed and later killed. Jassa Singh and Kapur Singh retake Amritsar and kill Salabat Khan.","S-2630 S-3464 S-0550","L1"],
+[1748.2,"Dal Khalsa formed (29 March)","S","About 65 bands unite with Jassa Singh in command. Any Singh may join any jatha.","S-0427 S-1920","L3"],
+[1748.8,"Ram Rauni mud fort besieged","A","Sikhs build a mud fort at Amritsar and shelter there while Mannu attacks. Second siege dated 1752 in one card. Kaura Mal persuades Mannu to lift it.","S-0308 S-0097 S-2364","L3 ?"],
+[1748.9,"Abdali's second invasion; Mannu buys him off","A","Abdali's first raid was early 1748. Mannu bought him off with revenue of the Chenab districts.","S-0048","L1"],
+[1749.2,"Tank cleaned; Kaura Mal gives Rs 1,000","T","Singhs build a wall (1748) and clean the filled-in tank (1749). Diwali celebrated there.","S-0974 S-1825","L3"],
+[1751.5,"Ghaniya: Ramgarhia's brother shot by a fellow Sikh","M","Ghaniya Khushal Singh's act nearly splits the Khalsa. Naming and numbers disagree.","S-0733","L3 ?"],
+[1752.5,"Mannu jails Sikh women and children; Kaura Mal killed","P","Unable to catch the fighters, Mannu's men seize families and torture them. Kaura Mal, the Sikhs' friend inside his government, dies.","S-0146 S-1709","L1"],
+[1753.8,"Mannu dies; prison break frees the women","W","Shot at from sugarcane, dragged by his horse, dies 4 Nov. In the confusion Sikhs free the Sikh women from Lahore prison.","S-0782 S-0073","L1"],
+[1753.9,"Kapur Singh dies; mace passes to Jassa Singh","K","Dies of an old bullet wound at Amritsar, Oct 1753. The mace handoff is single-source tradition.","S-0666 S-0360","L3"],
+[1757.2,"Abdali takes Delhi; Timur's convoy robbed","A","Abdali's marriages in Delhi (S-0459); Ala Singh's Sikhs rob Prince Timur's treasure train near Sanaur in March.","S-0459 S-0248 S-0420","L2"],
+[1757.3,"Kartarpur desecrated; Thamm Sahib burned","T","Afghans destroy the Kartarpur temple. Sikhs ally with Adina Beg and sack Jalandhar. The original Granth volume survived.","S-0235 S-1979 S-2290",""],
+[1757.9,"Harmandir wrecked; Deep Singh dies","T","Jahan Khan's Afghans destroy the Harmandir and fill the tank. Deep Singh, about 75, marches from Damdama Sahib and is mortally wounded near the shrine. One card says 1759.","S-0511 S-0143 S-0304 S-0239","L1 ?"],
+[1758.3,"Sikhs & Marathas drive Afghans out of Lahore","A","Afghan captives are marched to Amritsar and made to clean the tank. Sirhind taken (March).","S-0126 S-0465 S-0399","L3"],
+[1760.5,"Tahmas Miskin captured by Sikhs","K","A Mughal administrator rides out against 'fifty Sikhs', finds nearly four thousand, and is moved to tears by a Sikh's prayer. He was a child soldier of Mannu's.","S-3480 S-1719 S-2625","L3"],
+[1761.2,"Panipat; women freed from Abdali's column","W","Ala Singh sells grain to the starving Marathas. Sikh bands hound Abdali's retreat and free about 2,000 Hindu women.","S-0035 S-0203","L2"],
+[1761.8,"Lahore gurmata and the first Sikh rule","S","A gurmata at Diwali decides to take Lahore.","S-1270","L3 ?"],
+[1762.1,"WADDA GHALLUGHARA (5 Feb)","P","Abdali marches 150 miles in two days and catches about 30,000 Sikhs, mostly families, near Kup. Dead: 5,000–30,000 depending on the book. Tahmas Miskin says ~25,000.","S-0071 S-0001 S-0015 S-0678","L1"],
+[1762.3,"Harmandir blown up; Ala Singh buys his hair","T","After the Ghallughara, Abdali blows up the Harmandir and fills the pool. Ala Singh pays to keep his hair.","S-0046 S-0335 S-0635","L1 L2"],
+[1763.3,"Kasur raid to free the Brahmin's wife","W","A Brahmin's complaint at Amritsar; the Khalsa enters Kasur quietly at midday during Ramzan, frees the women. Loot later splits chiefs.","S-0228 S-0195 S-0949","L3 ?"],
+[1763.8,"Jahan Khan beaten; his women protected","W","Sikh chiefs beat Jahan Khan near Sialkot at Diwali and send his women safely to Jammu.","S-0307","L3"],
+[1764.0,"SIRHIND FALLS; Zain Khan shot","A","14 Jan 1764: the united Dal Khalsa under Jassa Singh takes Sirhind. Malerkotla raided; Gangu's family killed at Kheri.","S-0467 S-0034 S-1914 S-3128","L1"],
+[1764.9,"Thirty Sikhs die at the Akal Takht","P","Gurbakhsh Singh and thirty Sikhs fight Abdali's army until all fall; the shrine is blown up again.","S-0444 S-0542","L1"],
+[1765.3,"Harmandir rebuilt at Baisakhi","T","The Sarbat Khalsa cleanses the pool and rebuilds. Ala Singh buys the title of Raja and is declared tankhaiya.","S-1730 S-0232 S-1728 S-0644","L3"],
+[1766.9,"Abdali's last raid: fruit camels and Lehna Singh","A","Lehna Singh sends back Abdali's governorship offer with a sample of coarse grain. Raiders seize 300 camels of fruit.","S-0546","L3"],
+[1772.3,"Abdali dies","A","Names Timur Shah heir.","S-0547",""],
+[1774.5,"Dinanagar: misl quarrel","M","A fight among the chiefs.","S-1656","L3 ?"],
+[1775.0,"Timur crosses the Indus; Sikhs block his road to Delhi","A","From 1775 to 1780 Timur tries repeatedly to reach Delhi and is turned back.","S-1870 S-1871",""],
+[1778.5,"Ramgarhia expelled","M","Jai Singh Kanhaiya and Jassa Singh Ahluwalia drive Jassa Singh Ramgarhia out of Sri Hargobindpur; he flees to Hisar and Sirsa.","S-0092","L3"],
+[1779.5,"Timur's envoy executed; Ramgarhia raids Delhi","A","Sikhs tie Timur's envoy to a tree and shoot him over Multan. Ramgarhia takes guns from Delhi's fort (legend).","S-0896 S-0347","L3"],
+[1780.1,"Shujabad: Sikh relief of Multan fails","A","8 Feb 1780: Sikh chiefs lose a hard day-long battle to Timur.","S-2367",""],
+[1780.3,"Zamzama gun feud: Maha Singh takes Rasulnagar","M","The Chatha brothers fight over the Zamzama gun; three sons die. Maha Singh steps in, sieges Rasulnagar for months, has its chief put to death, and renames the town Ramnagar.","S-3197 S-0597 S-0630 S-2587 S-0321","R L2"],
+[1780.8,"RANJIT SINGH BORN","R","Born to Maha Singh and Raj Kaur, named 'winner of battles'. The Sukerchakia misl is small.","S-0086 S-0321","R"],
+[1781.5,"Jammu booty dispute","M","Kanhaiyas and Sukerchakias sack Jammu together; Maha Singh loots first and refuses a share.","S-3654 S-1156","R"],
+[1782.4,"Sahib Singh of Patiala's wedding at Taran Taran","K","Jassa Singh pays for the whole barat and baptizes the groom.","S-1357","L3"],
+[1782.8,"Dinpur: Bhangis & Kanhaiyas vs Maha Singh","M","Maha Singh stands with Jammu against two misls.","S-2589 S-0222","R"],
+[1783.2,"Baghel Singh walks into Delhi's Red Fort","A","Sikh horsemen enter Delhi; gurdwaras built.","(Lesson 1)","L1"],
+[1783.3,"FORSTER crosses Sikh country; predicts a chief will unite them","E","British civilian in disguise; sees two horsemen treated like lords. Gupta says Ranjit was born two years before his prophecy.","S-0127 Gupta4 p.403","L2 L3 R"],
+[1783.8,"Jassa Singh Ahluwalia dies (20 Oct)","K","On his way to Diwali at Amritsar he eats a watermelon, collapses with unbearable colic, dies. Cremated near Baba Atal.","S-0191","L3"],
+[1783.95,"Browne arrives in Delhi","E","British envoy; interviews Sikhs; praised their 'manly boldness'; tried to organize a coalition against them and failed.","Gupta3 p.362","L2"],
+[1784.8,"Diwali insult at Amritsar","M","Jai Singh Kanhaiya shouts down Maha Singh. Maha Singh retaliates. One refused tray of sweets leads to Ranjit's betrothal.","S-1114 S-0295 S-0023","L3 R"],
+[1785.2,"Achhal: Jai Singh's son killed","M","Maha Singh gathers allies (Ramgarhia, Sansar Chand), beats the Kanhaiyas; Gurbakhsh Singh, Sada Kaur's husband, falls. Books disagree who struck.","S-0093 S-1986 S-0061","L2 R ?"],
+[1785.4,"Sikhs' treaty with Sindhia","A","Sikh raids frighten Delhi; treaties 30 March and 9 May.","S-0405",""],
+[1786.5,"Ranjit survives smallpox; betrothed to Mehtab Kaur","R","At six he loses an eye. Sada Kaur arranges the betrothal.","S-0472 S-2377 S-0023","R L3"],
+[1787.5,"Ghulam Qadir withholds rakhi; Timur blocked at Attock","A","The Sikhs plan a campaign into Rohilkhand; the English threaten. Timur's army turns back at Attock.","S-0219 S-0929","L3"],
+[1788.8,"Ghulam Qadir blinds Shah Alam II","E","Put to death by Sindhia in March 1789. His mother and brother shelter with Ramgarhia.","S-0897 S-0893","L2 L3"],
+[1789.5,"Manchar siege: Ranjit nearly killed","R","Maha Singh besieges the fort for months; his son is nearly killed.","S-0954","R"],
+[1791.1,"Sikhs capture Colonel Stuart","E","Young Sikhs seize a British colonel near Anupshahar; ransom paid.","S-0408",""],
+[1791.8,"Maha Singh dies at Sodhra","R","Falls ill besieging Sahib Singh Bhangi's fort. Ranjit, 10–11, succeeds. Cards say 1791 or 1792.","S-0005 S-0296","R ?"],
+[1793.3,"Jai Singh Kanhaiya dies; Sada Kaur takes the misl","M","Cause not checked here.","(Lesson 3)","R"],
+[1793.6,"Cap and turban at Jammu","R","Ranjit and Sampuran Singh, two boy chiefs, swap turbans.","S-0965","R L3"],
+[1793.7,"Miani: Sada Kaur besieges Ramgarhia; a flood ends it","M","Dates vary 1793–96. She wanted revenge for her husband's death.","S-0691 S-0236","R L2 L3 ?"],
+[1793.9,"Timur dies; Zaman Shah succeeds","A","Zaman invades four times 1793–99.","Gupta4 p.526",""],
+[1796.1,"Rohtas abandoned","A","The Sikh garrison flees at Ranjit's bidding; Afghans take it without a fight.","S-1874 S-0811","R"],
+[1797.0,"Battle of Amritsar; Shahanchibashi killed","A","Jan: Ranjit's forces beat back Afghan attacks. April: the Afghan governor is killed by Sahib Singh and Ranjit.","S-1741 S-0476","R"],
+[1797.5,"Ranjit ends the regency","R","At 17 he takes power from his mother, his mother-in-law and Dewan Lakhpat Rai; writers dispute whether he killed them.","S-2804 S-0791 S-1427","R ?"],
+[1798.0,"George Thomas besieges Jind; Bibi Sahib Kaur","E","Irish adventurer's state at Hansi; the Patiala stateswoman. Sources disagree on how the relief fared.","S-0887 S-0933 S-0865","L2"],
+[1798.9,"Zaman at Lahore; Ranjit's duel challenge","R","Many chiefs flee; Ranjit rides to the fort and shouts a challenge to Shah Zaman. Zaman leaves early 1799 after revolt at home.","S-1122 S-0695 S-0470 S-0400","R"],
+[1799.5,"RANJIT TAKES LAHORE (July)","R","At 19, invited by the townsmen, with Sada Kaur's troops, through the Lahori Gate trick.","S-0077 S-0663 S-2806","R L1"],
+[1800.6,"The Bhasin league fails","M","Five chiefs march against Ranjit; the standoff dissolves. A plot to kill him at a feast fails.","S-0759 S-2223 S-1149","R"],
+[1801.3,"Ranjit proclaimed Maharaja","R","Season two begins here.","S-0155",""],
+[1802.3,"Ranjit takes Amritsar; Georgegarh falls","R","The Bhangi widow Mai Sukhan loses the city and Zamzama gun. Thomas surrenders Hansi (Dec 1801).","S-0043 S-0442",""],
+[1805.5,"Holkar & the last Sarbat Khalsa","R","Ranjit hears Holkar, refuses to fight the British; the parliament looks like an audience.","S-0078 S-0243 S-0354","L3"],
+[1815.7,"Ramgarhia misl ended by Ranjit","M","Despite the oath of brotherhood; about 150 forts razed; sons seized Nov 1816.","S-0225 S-2747","L3"]
+];
+// [name,start,end,side,approx,role,how died / note]
+const P=[
+["Guru Gobind Singh",1666,1708,"g",0,"Tenth Guru","Stabbed at Nanded (S-0057)."],
+["Mata Gujri",1700,1704,"g",1,"Guru's mother (bar shows only the final years)","Dies soon after the younger sons (S-0857)."],
+["Mata Sundari",1667,1747,"g",1,"Guru's wife; elder in Delhi","1747 per a footnote; excommunicated Banda; fostered Jassa Singh."],
+["Bhai Mani Singh",1644,1738,"g",1,"Scholar; Harmandir keeper","Cut apart joint by joint at Lahore. Birth year conflicts."],
+["Banda Singh Bahadur",1670,1716,"g",0,"Rebel leader","Executed at Delhi (S-0025)."],
+["Budha Singh Sukerchakia",1670,1718,"g",0,"Ranjit's ancestor","Died 1718 aged 48; fought with Guru and Banda (Seetal p.12)."],
+["Baba Deep Singh",1682,1757,"g",0,"Scholar-warrior, Damdama","Killed marching on Amritsar (S-0511)."],
+["Kapur Singh",1697,1753,"g",1,"Nawab; Dal Khalsa leader","Died of an old bullet wound (S-0666)."],
+["Ala Singh (Patiala)",1691,1765,"g",1,"Phulkian chief","Cause not checked."],
+["Jassa Singh Ahluwalia",1718,1783,"g",0,"Supreme commander","Colic after a watermelon on the road to Diwali (S-0191)."],
+["Jassa Singh Ramgarhia",1723,1803,"g",1,"Ramgarhia chief","Cause not checked."],
+["Jai Singh Kanhaiya",1712,1793,"g",1,"Kanhaiya chief","Cause not checked."],
+["Charat Singh",1721,1774,"g",1,"Ranjit's grandfather","Killed at Jammu when his own gun burst; young Maha Singh took his place (S-0563)."],
+["Maha Singh",1760,1792,"g",1,"Ranjit's father","Illness at Sodhra (S-0005)."],
+["Sada Kaur",1762,1832,"g",1,"Kanhaiya widow; Ranjit's mother-in-law","Imprisoned by Ranjit; dies locked up (S-0111)."],
+["Ranjit Singh",1780,1839,"g",0,"Future Maharaja","After the arc."],
+["Kaura Mal (active years)",1745,1752,"g",1,"Hindu minister under Mannu","Killed 1752 (S-1709)."],
+["Taru Singh (active)",1735,1745,"g",1,"Farmer who fed hiding Sikhs","Scalped (S-0075)."],
+["Mehtab Singh (active)",1738,1745,"g",1,"Killed Massa Ranghar","Died on the wheels (S-2514)."],
+["Mir Mannu (governor)",1748,1753,"b",0,"Lahore governor","Dragged by his horse after an ambush (S-0073)."],
+["Zakariya Khan (governor)",1726,1745,"b",1,"Lahore governor","Cause not checked."],
+["Lakhpat Rai",1740,1747,"b",1,"Minister who ordered the 1746 massacre","Killed by Sikhs in 1747 per S-3464; another card says imprisoned."],
+["Massa Ranghar",1738,1740,"b",1,"Defiled the Harmandir","Beheaded by Mehtab and Sukha Singh (S-0016)."],
+["Wazir Khan (Sirhind)",1700,1710,"b",1,"Governor who bricked up the boys","Killed at Chappar Chiri (1710)."],
+["Ahmad Shah Abdali",1722,1772,"b",1,"Afghan king, 1747–72","Fell ill in 1772 (S-0547). Birth year general knowledge."],
+["Jahan Khan",1757,1763,"b",1,"Abdali's general / governor","Beaten near Sialkot 1763 (S-0307)."],
+["Zain Khan (Sirhind)",1757,1764,"b",1,"Sirhind governor","Shot dead 14 Jan 1764 (S-0467)."],
+["Timur Shah",1757,1793,"b",1,"Abdali's son; king 1772–93","Dates from general knowledge."],
+["Shah Zaman",1793,1800,"b",1,"Timur's son; four invasions","Left Punjab Jan 1799 (S-0400)."],
+["Ghulam Qadir",1787,1789,"b",1,"Blinded Shah Alam II","Put to death by Sindhia, March 1789."],
+["Tahmas Miskin",1748,1764,"o",1,"Mughal chronicler who wept at a Sikh's prayer","Active years only."],
+["George Forster",1782,1783,"o",0,"British civilian; predicted a leader","Travelled disguised."],
+["James Browne",1782,1785,"o",0,"British envoy at Delhi","Wrote the first English history, 1788."],
+["George Thomas",1797,1801,"o",1,"Irish adventurer, Hansi","Surrendered December 1801."]
+];
+const $=s=>document.querySelector(s),ns="http://www.w3.org/2000/svg";
+function el(p,n,a){const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+const X0=1700,X1=1806,PX=16,L=150,Wd=L+(X1-X0)*PX+40,xs=y=>L+(y-X0)*PX;
+const catKeys=Object.keys(CATS);let on=new Set(catKeys);let flagF=false,flagR=false;
+function renderChips(){const c=$('#chips');c.innerHTML='';
+ catKeys.forEach(k=>{const b=document.createElement('button');b.className='chip';b.style.setProperty('--c',CATS[k][1]);b.textContent=CATS[k][0];b.setAttribute('aria-pressed',on.has(k));b.onclick=()=>{on.has(k)?on.delete(k):on.add(k);renderChips();drawTL()};c.appendChild(b)});
+ const f=document.createElement('button');f.className='chip';f.textContent='Flashback candidates only';f.setAttribute('aria-pressed',flagF);f.onclick=()=>{flagF=!flagF;renderChips();drawTL()};c.appendChild(f);
+ const r=document.createElement('button');r.className='chip';r.textContent='Ranjit foreshadow only';r.setAttribute('aria-pressed',flagR);r.onclick=()=>{flagR=!flagR;renderChips();drawTL()};c.appendChild(r)}
+const eras=[[1708,1716,"Banda era","#b5532f"],[1716,1748,"Survival & hunted years","#8f2d2d"],[1748,1767,"Dal Khalsa & Afghan wars","#2f6f8f"],[1767,1799,"Misl age & beefs","#c9a227"],[1799,1806,"Ranjit","#2f7a3f"]];
+function drawTL(){const s=$('#tl');s.innerHTML='';s.setAttribute('width',Wd);const rowH=44,top=48;
+ eras.forEach(e=>{el(s,'rect',{x:xs(e[0]),y:6,width:(e[1]-e[0])*PX,height:18,fill:e[3],opacity:.85});const t=el(s,'text',{x:xs(e[0])+4,y:19,fill:'#fff'});t.style.fill='#fff';t.textContent=e[2]});
+ for(let y=1700;y<=1805;y+=5){el(s,'line',{x1:xs(y),x2:xs(y),y1:28,y2:470,stroke:'var(--line)','stroke-dasharray':y%10?'2 4':'0'});if(y%10==0){const t=el(s,'text',{x:xs(y),y:40,'text-anchor':'middle',class:'mut'});t.textContent=y}}
+ catKeys.forEach((k,i)=>{const t=el(s,'text',{x:6,y:top+i*rowH+22});t.textContent=CATS[k][0].split(' ')[0]+(CATS[k][0].includes('&')?' &':'')});
+ const yv=+$('#yr').value;el(s,'line',{x1:xs(yv),x2:xs(yv),y1:28,y2:470,stroke:'var(--acc)','stroke-width':2});
+ const slots={};
+ E.forEach((e,idx)=>{const k=e[2];if(!on.has(k))return;if(flagF&&!e[5].includes('F'))return;if(flagR&&!e[5].includes('R'))return;
+  const i=catKeys.indexOf(k);const key=k+Math.round(e[0]);const n=slots[key]=(slots[key]||0)+1;
+  const g=el(s,'g',{class:'ev',tabindex:0});const cx=xs(e[0]),cy=top+i*rowH+8+((n+Math.floor(e[0]*3))%3)*12;
+  el(g,'circle',{cx,cy,r:e[5].includes('?')?5:6,fill:CATS[k][1],'stroke':e[5].includes('?')?'var(--fg)':'none','stroke-dasharray':'2 2'});
+  const show=()=>{document.querySelectorAll('.ev.on').forEach(n=>n.classList.remove('on'));g.classList.add('on');showEvent(e)};
+  g.addEventListener('click',show);g.addEventListener('focus',show);el(g,'title',{}).textContent=Math.floor(e[0])+' '+e[1]})}
+function drawPP(){const s=$('#pp');s.innerHTML='';s.setAttribute('width',Wd);const rowH=17,top=30;
+ for(let y=1700;y<=1805;y+=10){el(s,'line',{x1:xs(y),x2:xs(y),y1:20,y2:600,stroke:'var(--line)'});const t=el(s,'text',{x:xs(y),y:14,'text-anchor':'middle',class:'mut'});t.textContent=y}
+ const yv=+$('#yr').value;el(s,'line',{x1:xs(yv),x2:xs(yv),y1:20,y2:600,stroke:'var(--acc)','stroke-width':2});
+ const col={g:'#2f7a3f',b:'#b0392e',o:'#8a5aa8'};
+ P.forEach((p,i)=>{const y=top+i*rowH;const g=el(s,'g',{class:'ev',tabindex:0});
+  el(g,'rect',{x:xs(p[1]),y:y-5,width:Math.max(4,(p[2]-p[1])*PX),height:10,fill:col[p[3]],rx:4,opacity:p[4]?.55:1});
+  if(p[4])el(g,'rect',{x:xs(p[1]),y:y-5,width:Math.max(4,(p[2]-p[1])*PX),height:10,fill:'none',stroke:col[p[3]],'stroke-dasharray':'3 3',rx:4});
+  const t=el(g,'text',{x:L-6,y:y+4,'text-anchor':'end'});t.textContent=p[0];
+  const show=()=>showPerson(p);g.addEventListener('click',show);g.addEventListener('focus',show)})}
+function showEvent(e){const c=CATS[e[2]];$('#detail').style.borderLeftColor=c[1];
+ $('#detail').innerHTML=`<b>${Math.floor(e[0])}: ${e[1]}</b> <span class="tag">${c[0]}</span>${e[5].includes('?')?'<span class="tag">⚠ dates disagree</span>':''}${e[5].includes('F')?'<span class="tag">flashback candidate</span>':''}${e[5].includes('R')?'<span class="tag">Ranjit foreshadow</span>':''}${/L\d/.test(e[5])?'<span class="tag">in audio '+(e[5].match(/L\d/g).join(', '))+'</span>':''}<br>${e[3]}<br><small style="color:var(--mut)">Cards/sources: ${e[4]}</small>`}
+function showPerson(p){const cl={g:'good',b:'bad',o:'out'}[p[3]];$('#detail').innerHTML=`<b class="${cl}">${p[0]}</b> ${p[1]}–${p[2]}${p[4]?' (approx or active years only)':''}<br>${p[5]}<br>${p[6]}`}
+function yearPanel(){const y=+$('#yr').value;$('#yrv').textContent=y;
+ const al=P.filter(p=>p[1]<=y&&p[2]>=y);const f=a=>a.length?`<ul>${a.map(p=>`<li class="${{g:'good',b:'bad',o:'out'}[p[3]]}">${p[0]} <span style="color:var(--mut)">(${p[5]})</span></li>`).join('')}</ul>`:'<i>none listed</i>';
+ const ev=E.filter(e=>Math.abs(e[0]-y)<=2.5).sort((a,b)=>a[0]-b[0]);
+ $('#year-panel').innerHTML=`<div class="box"><b>Alive / active in ${y}</b>${f(al)}</div><div class="box"><b>Events within 2 years</b>${ev.length?'<ul>'+ev.map(e=>`<li>${Math.floor(e[0])}: ${e[1]}</li>`).join('')+'</ul>':'<i>nothing recorded</i>'}</div><div class="box"><b>Flashback to Banda from here?</b><br>${y-1716} years since his execution. ${(y>1757)?'Nobody who knew him is listed as alive.':'Deep Singh, Mani Singh or Mata Sundari could still tell it.'} ${y<1780?'Ranjit is not yet born.':y<1799?'Ranjit is a child or youth: foreshadow window.':'Ranjit is in power.'}</div>`;drawTL();drawPP()}
+let show={ev:true,born:true,died:true};
+function rows(){const out=[];
+ E.forEach(e=>out.push({y:e[0],t:'ev',label:e[1],type:CATS[e[2]][0],color:CATS[e[2]][1],src:e[4],warn:e[5].includes('?'),fn:()=>showEvent(e),txt:e[1]+e[3]+e[4]}));
+ const pc={g:'#2f7a3f',b:'#b0392e',o:'#8a5aa8'},pn={g:'Sikh (good)',b:'Opposing',o:'Outsider'};
+ P.forEach(p=>{const ap=p[4]?'~':'';
+  out.push({y:p[1],t:'born',label:'<b>'+p[0]+'</b> '+(p[4]&&/active/.test(p[0]+p[5])?'active from':'born')+' '+ap+p[1],type:pn[p[3]],color:pc[p[3]],src:p[5],warn:!!p[4],fn:()=>showPerson(p),txt:p[0]+p[5]+p[6]});
+  out.push({y:p[2]+.01,t:'died',label:'<b>'+p[0]+'</b> '+(/active/.test(p[0])?'last active ':'dies ')+ap+p[2],type:pn[p[3]],color:pc[p[3]],src:p[6],warn:!!p[4],fn:()=>showPerson(p),txt:p[0]+p[5]+p[6]})});
+ return out.sort((a,b)=>a.y-b.y)}
+function drawTbl(){const q=($('#q').value||'').toLowerCase();const t=$('#tbl');
+ t.innerHTML='<tr><th>Year</th><th>What</th><th>Type</th><th>Cards / how</th></tr>';
+ rows().filter(r=>show[r.t]&&r.txt.toLowerCase().includes(q)).forEach(r=>{const tr=t.insertRow();tr.className='row';tr.style.setProperty('--c',r.color);
+  tr.innerHTML=`<td class="k">${Math.floor(r.y)}${r.warn?' ⚠':''}</td><td>${r.t==='ev'?'':'<span class="dot"></span>'}${r.label}</td><td>${r.type}</td><td>${r.src}</td>`;tr.onclick=r.fn;
+  if(r.t==='ev')tr.cells[1].style.fontWeight='500'})}
+function lchips(){const c=$('#lchips');c.innerHTML='';[['ev','Events'],['born','People: born / active'],['died','People: death']].forEach(([k,n])=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',show[k]);b.onclick=()=>{show[k]=!show[k];lchips();drawTbl()};c.appendChild(b)})}
+$('#yr').oninput=yearPanel;$('#q').oninput=drawTbl;renderChips();lchips();yearPanel();drawTbl();
+</script></body></html>

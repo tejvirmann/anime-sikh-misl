@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who taught whom</title>
+<style>
+:root{--bg:#faf8f4;--fg:#1d1b18;--mut:#6b655c;--card:#fff;--line:#d9d3c8;--a:#b5532f;--b:#2f6f8f;--c:#5a7d2c;--d:#8a5aa8;--sel:#c9a227}
+@media (prefers-color-scheme:dark){:root{--bg:#171512;--fg:#eee8dc;--mut:#a39b8c;--card:#211e1a;--line:#3a352d;--a:#e07a52;--b:#5eb0d4;--c:#93bf5a;--d:#c392e0;--sel:#e6c34a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;padding:16px}
+h1{font-size:22px;margin:0 0 2px}
+.sub{color:var(--mut);margin:0 0 12px;max-width:70ch}
+.steps{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 12px;padding:0;list-style:none;font-size:14px}
+.steps b{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--fg);color:var(--bg);text-align:center;line-height:20px;font-size:12px;margin-right:6px}
+.tog{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tog label{display:flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:20px;background:var(--card);cursor:pointer;font-size:13px}
+.tog i{width:16px;height:4px;border-radius:2px;display:inline-block}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+@media (max-width:900px){.main{grid-template-columns:1fr}}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+#board{position:relative;min-width:980px;padding:10px}
+#cols{display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
+.colh{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;padding-bottom:6px;border-bottom:2px solid var(--line);margin-bottom:10px;min-height:44px}
+.colh em{display:block;font-style:normal;color:var(--fg);font-weight:600;text-transform:none;letter-spacing:0;font-size:13px}
+.badge{display:inline-block;margin-top:2px;padding:0 8px;border-radius:10px;font-size:11px;color:#fff}
+.slot{display:grid;grid-template-rows:repeat(5,74px);gap:10px}
+.p{position:relative;z-index:2;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-left:6px solid var(--k);border-radius:8px;padding:5px 8px;cursor:pointer;overflow:hidden}
+.p small{display:block;color:var(--mut);font-size:12px}
+.p .st{color:var(--sel);font-size:11px;letter-spacing:1px}
+.p.sel{outline:3px solid var(--sel)}.p.dim{opacity:.3}
+svg#ln{position:absolute;inset:0;pointer-events:none;z-index:1}
+svg path{fill:none;stroke-width:2.2}
+svg path.dim{opacity:.07}
+#panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:12px 14px;min-height:200px;position:sticky;top:10px}
+#panel h2{margin:0;font-size:18px}
+#panel .yrs{color:var(--mut);font-size:13px;margin-bottom:6px}
+#panel ul{padding-left:18px;margin:6px 0}
+#panel li{margin:4px 0;font-size:14px}
+.tag{font-size:11px;padding:0 6px;border-radius:8px;color:#fff;margin-right:4px}
+.note{font-size:13px;color:var(--mut);margin:14px 0}
+</style></head><body>
+<h1>Who taught whom</h1>
+<p class="sub">From Guru Gobind Singh to Ranjit Singh. Each box is a person; a line is a tie between two people.</p>
+<ol class="steps"><li><b>1</b>Click a person.</li><li><b>2</b>Read their ties in the box on the right.</li><li><b>3</b>Switch other kinds of lines on or off.</li></ol>
+<div class="tog" id="tog"></div>
+<div class="main">
+ <div class="scroll"><div id="board"><svg id="ln"></svg><div id="cols"></div></div></div>
+ <div id="panel"><h2>Nobody selected</h2><p class="note">Click a person on the chart. Teaching lines have arrows that point at the student. Lines are solid when a card supports them and dashed when they are my guess or rest on one source.</p></div>
+</div>
+<p class="note">Stars (★) are my own rating of story payoff, not a fact. Years with ~ come from general knowledge, not the cards. "Season 1 / Season 2" is a proposed split. Card numbers (S-0000) open in explore.html.</p>
+<script>
+const COLS=[
+ {t:"Guru era",s:"to 1716",tag:"Flashbacks",tc:"#8a8a8a"},
+ {t:"Survival",s:"1716 to 1748",tag:"Flashbacks",tc:"#8a8a8a"},
+ {t:"Dal Khalsa",s:"1748 to 1783",tag:"Season 1",tc:"#2f6f8f"},
+ {t:"The young",s:"1760s to 1799",tag:"Season 1",tc:"#2f6f8f"},
+ {t:"The empire",s:"1799 to 1839",tag:"Season 2",tc:"#b5532f"}];
+// id,name,years,col,row,stars,role,approx
+const P=[
+["guru","Guru Gobind Singh","1666–1708",0,0,5,"Founder of the Khalsa. Never shown with a face.",0],
+["sund","Mata Sundari","1667–1747~",0,1,5,"The Guru's widow in Delhi. Unseen guardian of the next generation.",1],
+["mani","Bhai Mani Singh","1644–1738",0,2,5,"Scholar, Granth scribe, keeper of the Harmandir. Cut apart at Lahore; the date is disputed (1734 or 1738).",0],
+["banda","Banda Singh Bahadur","1670–1716",0,3,5,"Took Sirhind in 1710. Executed in Delhi in 1716. The flashback hero.",0],
+["kapur","Nawab Kapur Singh","1697–1753~",1,1,4,"Accepted the Nawabship reluctantly. Adopted Jassa and passed him the turban.",1],
+["deep","Baba Deep Singh","1682–1757",1,3,4,"Scholar-warrior. Dies leading the march to the Harmandir in 1757.",0],
+["ala","Baba Ala Singh","1691–1765~",1,4,4,"Founder of Patiala. A compromiser who paid Abdali and was fined by the Panth.",1],
+["jasa","Jassa Singh Ahluwalia","1718–1783",2,1,5,"Orphan teased for feeding horses; became commander of the Dal Khalsa.",0],
+["jai","Jai Singh Kanhaiya","1712–1793~",2,0,3,"Ally and rival of Jassa. The Diwali 1784 quarrel is his.",1],
+["jasr","Jassa Singh Ramgarhia","1723–1803~",2,2,5,"Mud fort, exile in 1778, refuge for Ghulam Qadir's family, then his misl is razed.",1],
+["bag","Baghel Singh","1730–1802~",2,3,3,"Walks into Delhi in 1783. Adoptive father of the boy Raja of Patiala.",1],
+["cha","Charat Singh","1721–1774~",2,4,3,"Ranjit's grandfather. Killed when his own gun burst.",1],
+["sada","Sada Kaur","1762–1832~",3,0,5,"Kingmaker widow of the Kanhaiyas. Ends imprisoned.",1],
+["maha","Maha Singh","1760–1792~",3,4,3,"Ranjit's father. Crushed the Kanhaiyas in 1784.",1],
+["sk","Bibi Sahib Kaur","1773–1801~",3,2,5,"Child bride, prime minister of Patiala at 18, repels the Marathas.",1],
+["ss","Raja Sahib Singh","1773–1813~",3,3,4,"Boy ruler of Patiala. Weak; deposed by the British in 1812.",1],
+["ran","Ranjit Singh","1780–1839",4,2,5,"The one man the confederacy needed, and the one who ended it.",0],
+["fat","Fateh Singh Ahluwalia","1784–1836~",4,0,3,"Ranjit's turban-brother. Heir of Jassa's misl. Flees to the British in 1825.",1],
+["phu","Akali Phula Singh","1761–1823~",4,1,4,"Nihang general who defies Ranjit. Dies at Nowshera in 1823.",1],
+["nal","Hari Singh Nalwa","1791–1837~",4,3,4,"Tiger-slayer and frontier general.",1],
+["moh","Dewan Mohkam Chand","1750–1814~",4,4,3,"Ranjit's commander. His Kashmir advice was ignored in 1814.",1]];
+// from,to,type,year,text,dashed. types: teach family ally rival
+const E=[
+["guru","banda","teach",1708,"Sends Banda north with a flag, drum and letters (some details single-source).",0],
+["guru","mani","teach",1690,"Mani Singh was baptised by the Guru and copied the Granth (Sawan Singh, Sikh Martyrs p.51).",0],
+["sund","jasa","teach",1728,"Jassa spent about seven years in her care in Delhi (S-0503; mixed sources).",0],
+["sund","kapur","teach",1728,"Kapur Singh visits her in Delhi (S-0503, Lesson 3). This is a visit, not training.",1],
+["kapur","jasa","teach",1728,"Adopts him, trains him, then gives him the jathedar turban (S-2320, S-2336; one source each).",0],
+["kapur","ala","teach",1740,"Ala Singh takes amrit from Kapur Singh at Thikriwala (S-0211).",0],
+["deep","ala","teach",1757,"'Dip Singh' gives Ala Singh pahul again after Dharsul 1757 (S-1280, Gian Singh; I am assuming this is Baba Deep Singh).",1],
+["jasa","ss","teach",1782,"Baptises the boy Raja at Taran Taran and pays for the wedding party (S-1357, S-0555).",0],
+["bag","ss","teach",1783,"Adoptive father of the boy Raja; drove off invaders (S-2623).",0],
+["sada","ran","teach",1786,"Arranges the betrothal and guides him up to Lahore (S-0023, S-0277).",0],
+["deep","phu","teach",1790,"Nihang tradition links the two. NOT checked in the cards.",1],
+["mani","banda","ally",1716,"Mani Singh settles the Banda vs Tat Khalsa quarrel at Amritsar (S-1815, S-0124).",0],
+["mani","sund","ally",1715,"They correspond; she sends him to run the Amritsar shrine (S-1777, one source).",0],
+["banda","deep","ally",1710,"Deep Singh joins Banda 'and shows great valour' (Gian Singh only).",1],
+["jasa","jai","ally",1758,"Fight and rule together before the quarrel with Ramgarhia.",0],
+["ran","fat","ally",1801,"Swap turbans at Taran Taran (S-0049).",0],
+["ran","ss","ally",1808,"Swap turbans (S-0087).",0],
+["ran","moh","ally",1805,"Mohkam Chand is his great commander (S-0176).",0],
+["ran","nal","ally",1820,"Young Hari Singh Nalwa kills a big cat while with him (S-0356).",0],
+["guru","sund","family",1700,"The Guru's widow (Khushwant Singh vol 1).",0],
+["cha","maha","family",1760,"Father and son (S-0563).",0],
+["maha","ran","family",1780,"Father and son.",0],
+["jai","sada","family",1786,"Sada Kaur is the widow of Jai Singh's son and runs the misl (S-0691).",0],
+["sk","ss","family",1799,"Sister and brother; he jails her or fights her, depending on the book (S-0865).",0],
+["sada","ran","family",1786,"Mother-in-law (S-0023).",0],
+["jasa","jasr","rival",1778,"Ahluwalia and Kanhaiya drive Ramgarhia out in 1778 (S-0092).",0],
+["maha","jai","rival",1784,"Diwali 1784 insult; Maha Singh crushes the Kanhaiyas (S-1114, S-0093).",0],
+["ran","jasr","rival",1815,"Swears a brotherhood oath, then razes 150 forts in 1815 (S-0225).",0],
+["ran","phu","rival",1809,"The Akalis clash with Metcalfe's escort and later denounce Ranjit (S-0185, S-0280).",0]];
+const T={teach:{n:"Taught / guided",c:"#b5532f",on:1},ally:{n:"Fought alongside",c:"#2f6f8f",on:0},family:{n:"Family",c:"#5a7d2c",on:0},rival:{n:"Rivals",c:"#c9a227",on:0}};
+const $=id=>document.getElementById(id),byId={};P.forEach(p=>byId[p[0]]=p);
+let sel=null;
+// toggles
+const tg=$('tog');Object.keys(T).forEach(k=>{const l=document.createElement('label');l.innerHTML=`<input type="checkbox" ${T[k].on?'checked':''}><i style="background:${T[k].c}"></i>${T[k].n}`;l.firstChild.addEventListener('change',e=>{T[k].on=e.target.checked;draw()});tg.appendChild(l)});
+// columns
+const cols=$('cols');const slots=[];
+COLS.forEach((c,i)=>{const d=document.createElement('div');d.innerHTML=`<div class="colh"><em>${c.t}</em>${c.s}<br><span class="badge" style="background:${c.tc}">${c.tag}</span></div><div class="slot" id="s${i}"></div>`;cols.appendChild(d)});
+const cards={};
+P.forEach(p=>{const b=document.createElement('button');b.className='p';b.id='c_'+p[0];b.style.borderLeftColor=COLS[p[3]].tc;b.style.gridRow=p[4]+1;
+ b.innerHTML=`<b>${p[1]}</b><small>${p[2]}</small><span class="st">${'★'.repeat(p[5])}</span>`;
+ b.addEventListener('click',()=>{sel=sel===p[0]?null:p[0];draw();panel()});
+ $('s'+p[3]).appendChild(b);cards[p[0]]=b});
+const svg=$('ln'),ns="http://www.w3.org/2000/svg";
+function mk(a,b,e){
+ const bd=$('board').getBoundingClientRect(),A=cards[a].getBoundingClientRect(),B=cards[b].getBoundingClientRect();
+ const ca=byId[a][3],cb=byId[b][3];let x1,y1,x2,y2,d;
+ if(ca===cb){x1=A.right-bd.left;x2=B.right-bd.left;y1=A.top+A.height/2-bd.top;y2=B.top+B.height/2-bd.top;const o=34+Math.abs(byId[a][4]-byId[b][4])*6;d=`M${x1},${y1} C${x1+o},${y1} ${x2+o},${y2} ${x2},${y2}`}
+ else{const fw=ca<cb;x1=(fw?A.right:A.left)-bd.left;x2=(fw?B.left:B.right)-bd.left;y1=A.top+A.height/2-bd.top;y2=B.top+B.height/2-bd.top;const m=(x1+x2)/2;d=`M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`}
+ return d}
+function draw(){
+ const bd=$('board').getBoundingClientRect();svg.setAttribute('width',bd.width);svg.setAttribute('height',bd.height);svg.innerHTML='';
+ svg.innerHTML=`<defs>${Object.keys(T).map(k=>`<marker id="m_${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${T[k].c}" stroke="none"/></marker>`).join('')}</defs>`;
+ E.forEach(e=>{if(!T[e[2]].on)return;const p=document.createElementNS(ns,'path');p.setAttribute('d',mk(e[0],e[1],e));p.setAttribute('stroke',T[e[2]].c);
+  if(e[5])p.setAttribute('stroke-dasharray','6 5');if(e[2]==='teach')p.setAttribute('marker-end','url(#m_teach)');
+  if(sel&&e[0]!==sel&&e[1]!==sel)p.classList.add('dim');
+  const t=document.createElementNS(ns,'title');t.textContent=byId[e[0]][1]+' – '+byId[e[1]][1]+': '+e[4];p.appendChild(t);svg.appendChild(p)});
+ const rel=new Set([sel]);if(sel)E.forEach(e=>{if(!T[e[2]].on)return;if(e[0]===sel)rel.add(e[1]);if(e[1]===sel)rel.add(e[0])});
+ P.forEach(p=>{const c=cards[p[0]];c.classList.toggle('sel',p[0]===sel);c.classList.toggle('dim',!!sel&&!rel.has(p[0]))})}
+function panel(){
+ const pn=$('panel');if(!sel){pn.innerHTML='<h2>Nobody selected</h2><p class="note">Click a person on the chart.</p>';return}
+ const p=byId[sel];let h=`<h2>${p[1]}</h2><div class="yrs">${p[2]} &middot; ${'★'.repeat(p[5])}</div><p>${p[6]}</p>`;
+ const rows={};E.forEach(e=>{if(e[0]!==sel&&e[1]!==sel)return;const o=byId[e[0]===sel?e[1]:e[0]];let k=e[2],lab;
+  if(k==='teach')lab=e[0]===sel?'Taught or guided':'Taught or guided by';else lab=T[k].n;(rows[lab]=rows[lab]||[]).push(`<li><b>${o[1]}</b> (${e[3]})${e[5]?' <i>unverified</i>':''}<br><span style="color:var(--mut)">${e[4]}</span></li>`)});
+ Object.keys(rows).forEach(k=>h+=`<div><b>${k}</b><ul>${rows[k].join('')}</ul></div>`);
+ if(!Object.keys(rows).length)h+='<p class="note">No ties recorded for this person yet.</p>';pn.innerHTML=h}
+window.addEventListener('resize',draw);draw();
+</script></body></html>

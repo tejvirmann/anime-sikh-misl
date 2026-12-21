@@ -20,6 +20,8 @@ Across the developed world, community has thinned out. People are alone, distrus
 
 It is made for **anyone**, not only Sikhs. A viewer in Tokyo, Lagos or Texas should feel: *these were people like me, in a hard place, who chose each other.*
 
+**Data sources:** [research/DATA-SOURCES.md](research/DATA-SOURCES.md) (every book, video and web page we draw on, with links).
+
 ### What we are making
 - **Many stories, not one.** An ensemble of real people whose own timelines cross: warriors, mothers, bankers, farmers, enemies and outsiders. Like *Kingdom* and *Naruto*, many clans and villages with their own pride, slowly drawn together (in the way Hashirama's and Naruto's worlds are).
 - **Pain, struggle and sacrifice shown honestly.** People forget what was paid. We show it, with care for young viewers.
@@ -63,7 +65,7 @@ sikh-misl/
 │
 ├── research/                     WHAT HAPPENED
 │   ├── README.md                 how to run scripts (from this folder)
-│   ├── DATA-SOURCES.md           every source with links, and how the story cards were made
+│   ├── DATA-SOURCES.md           table of every source: title, author, link, type
 │   ├── .env                      API key (git-ignored; never print or commit)
 │   ├── findings/                 what we learned
 │   │   ├── explore.html          the one window: people, filters, stories, cards
@@ -124,7 +126,7 @@ sikh-misl/
 
 ## 📖 `research/findings/`: what is valuable in it
 
-**Where the data comes from:** [research/DATA-SOURCES.md](research/DATA-SOURCES.md) lists every book, video and web page with links, and explains step by step how the story cards were generated from them.
+**Where the data comes from:** [research/DATA-SOURCES.md](research/DATA-SOURCES.md) is a table of every book, video and web page, with author, link and type.
 
 **One window for everything:** run `open research/findings/explore.html`. Pick a person on the left (or search, or filter by how widely a story is told, year, kind, theme), the middle shows the matching stories in time order, and clicking a story opens its full card on the right. Click a name on a card to jump to that person. The intensity guide (0–3, rough, set by the model reading the pages) is only for planning kid-friendly episodes.
 

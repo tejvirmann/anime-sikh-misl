@@ -7,6 +7,7 @@
 # ---- research ----
 !research/
 !research/README.md
+!research/DATA-SOURCES.md
 !research/findings/
 !research/findings/*.md
 !research/findings/*.csv

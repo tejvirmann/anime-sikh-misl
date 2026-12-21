@@ -2,6 +2,7 @@
 
 | Title | Author | Link | Type |
 |---|---|---|---|
+| **Cauldron, Sword and Victory: The Rise of the Sikhs** (2024, vol. 2 of *The Story of the Sikhs*) | Sarbpreet Singh | No link; read separately, not in our database | Book, popular narrative history |
 | **Sikh Missionary Society library** (361 PDFs; the books below came from here) | Sikh Missionary Society | [Library](https://www.sikhmissionarysociety.org/sms/smspublications/) | Book collection |
 | **Gurmat library download host** (`/download/<book-id>.pdf`) | Gurmat.info | [Library](https://library.gurmat.info/) | Book collection |
 | A History of the Sikhs, vol. 1 (1469–1839) | Khushwant Singh | [PDF](https://library.gurmat.info/download/a-history-of-the-sikhs-volume-1-1469-1839-khushwant-singh.pdf) | Book, scholarly |

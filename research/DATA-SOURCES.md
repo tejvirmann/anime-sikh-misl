@@ -43,3 +43,4 @@
 | Sikh Misls (2021) | Dr. Malkiat Singh Duhra | [drduhra.com](https://www.drduhra.com/post/sikh-misls) | Web blog (leads only; uncited) |
 | The Khalsa Chronicle | Jodh Singh (YungBhujang) and contributors | [Substack](https://khalsachronicle.substack.com/) | Web (leads only) |
 | The Sikh Confederacy: Thundering Horsemen of the Lakhi Forest (2011) | Daarji (iamdaarji.blogspot.com) | [blog](https://iamdaarji.blogspot.com/) | Web blog (leads only; contains errors) |
+| Jaikara: Valour Gatka Group, Backpack Studio Season 2 (Indian folk music, Punjab) | Anahad NGO (Facebook) | [Facebook reel](https://www.facebook.com/anahad.ngo/videos/jaikara-valour-gatka-group-backpack-studio-season-2-indian-folk-music-punjab/222670038944322/) | Music reference (Gatka war-dance music, Punjab) |
